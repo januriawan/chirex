@@ -22,22 +22,66 @@
 ![alt text](https://github.com/januriawan/Chirex.1.0/blob/master/Admin%201.png)
 ![alt text](https://github.com/januriawan/Chirex.1.0/blob/master/Admin%202.png)
 
-## Configure
+## Menjalankan Chirex secara lokal
 
-Gunakan XAMPP versi <b>PHP 7.4.9(*)</b> & <b>10.4.14-MariaDB</b> : setting nama database anda di file config.php 
-```<?php
-$server = "localhost";
-$username = "root";
-$password = "";
-$database = "spkayam";
+Chirex menggunakan **PHP 8.1**, **Laravel 10**, dan **MySQL atau MariaDB**. Siapkan Composer dan ekstensi PHP `pdo_mysql`. PHP 8.1 dan Laravel 10 sudah melewati masa dukungan keamanan. Gunakan konfigurasi ini untuk pengembangan lokal. [PHP](https://www.php.net/eol.php) · [Laravel](https://laravel.com/docs/10.x/releases)
 
-mysql_connect($server,$username,$password) or die("Koneksi gagal");
-mysql_select_db($database) or die("Maaf, Database tidak bisa dibuka");
-?>
+### Siapkan database
+
+Untuk instalasi baru, buat database kosong dan impor [spkayam(new).sql](spkayam%28new%29.sql) melalui phpMyAdmin atau klien MySQL. Berkas ini berisi skema dan data contoh. Jika sudah memiliki database Chirex, langsung gunakan database tersebut.
+
+Dari folder proyek, buat `.env` jika belum ada.
+
+```sh
+cp -n .env.example .env
 ```
-Login dengan /chirex/formlogin 
-Username : <b>admin</b> 
-Password : <b>admin</b>
+
+Isi `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` sesuai database Anda. Contoh di `.env.example` memakai MySQL MAMP di `127.0.0.1:8889`. Untuk MariaDB yang memakai soket Unix, isi `DB_SOCKET` dengan jalur soketnya, misalnya `/tmp/mysql.sock`. Konfigurasi lokal yang diuji memakai database `chirex` di MariaDB melalui soket tersebut.
+
+### Laravel Herd
+
+Setelah folder proyek terdaftar di Herd sebagai `chirex.test`, jalankan perintah berikut dari dalam folder proyek.
+
+```sh
+herd isolate 8.1 --site=chirex
+herd php -v
+herd composer install
+```
+
+Atur `APP_URL=http://chirex.test` di `.env`. Jika `APP_KEY` masih kosong, jalankan `herd php artisan key:generate`. Setelah mengubah `.env`, jalankan `herd php artisan config:clear` lalu buka [chirex.test](http://chirex.test).
+
+Jika halaman menampilkan pesan Composer bahwa PHP masih versi 7.4, jalankan ulang `herd isolate 8.1 --site=chirex`. Perintah ini mengatur versi PHP untuk domain Chirex. [Panduan Herd](https://herd.laravel.com/docs/macos/technology/php-versions#per-site-php-versions)
+
+### PHP MAMP dan server Artisan
+
+Sesuaikan jalur PHP dengan versi 8.1 yang terpasang di MAMP, lalu pasang dependensi.
+
+```sh
+php81=/Applications/MAMP/bin/php/php8.1.29/bin/php
+"$php81" "$(command -v composer)" install
+```
+
+Atur `APP_URL=http://127.0.0.1:8000`. Jika `APP_KEY` masih kosong, jalankan `"$php81" artisan key:generate`.
+
+```sh
+"$php81" artisan config:clear
+"$php81" artisan serve --host=127.0.0.1 --port=8000
+```
+
+Buka [127.0.0.1:8000](http://127.0.0.1:8000). Jika memakai Apache MAMP, pilih PHP 8.1, arahkan Document Root ke folder `public`, dan isi `APP_URL` sesuai alamat Apache.
+
+### Halaman aplikasi
+
+| Halaman | Lokasi |
+| --- | --- |
+| Diagnosis penyakit | `/diagnosa` |
+| Riwayat konsultasi | `/riwayat` |
+| Login pakar | `/formlogin` |
+
+Untuk data contoh, masuk dengan akun `admin` dan kata sandi `admin`. Jika menyambungkan database lama, gunakan akun yang sudah terdaftar.
+
+Untuk mengaktifkan formulir kontak, isi `MAIL_CONTACT_ADDRESS`. `MAIL_MAILER=log` mencatat pesan secara lokal. Untuk pengiriman email, atur `MAIL_MAILER=smtp` dan isi konfigurasi SMTP.
+
 ## Formula yang digunakan:
 ```
 Posted by totoharyanto on November 25th, 2011 / totoharyanto.staff.ipb.ac.id/2011/11/25/certainty-factor-cf/
