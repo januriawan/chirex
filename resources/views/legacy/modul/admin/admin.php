@@ -21,6 +21,17 @@ return (true);
 <?php
 
 $aksi="modul/admin/aksi_admin.php";
+$deleteAction = static function (string $username) use ($aksi): string {
+    if (strcasecmp($username, \App\Admin::PROTECTED_USERNAME) === 0) {
+        return '';
+    }
+
+    $url = $aksi.'?'.http_build_query(['module' => 'admin', 'act' => 'hapus', 'id' => $username]);
+    $handler = "confirmIt('Anda yakin akan menghapusnya ?', ".\Illuminate\Support\Js::from($url).")";
+
+    return '<button type="button" class="btn btn-danger margin" onclick="'.e($handler).'">'
+        .'<i class="fa-solid fa-trash" aria-hidden="true"></i> Hapus</button>';
+};
 switch($act){
 	// Tampil admin
   default:
@@ -55,14 +66,14 @@ switch($act){
 	$counter = 1;
     foreach ($hasil as $r) {
         $r = (array) $r;
+	$hapus = $deleteAction($r['username']);
 	if ($counter % 2 == 0) $warna = "light";
 	else $warna = "dark";
        echo "<tr class='".$warna."'>
 			 <td align=center>$no</td>
 	         <td>$r[username]</td>
 	         <td>$r[nama_lengkap]</td>
-			 <td align=center><a type='button' class='btn btn-success margin' href=admin/editadmin/$r[username]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah </a> &nbsp;
-	          <a type='button' class='btn btn-danger margin' href=\"JavaScript: confirmIt('Anda yakin akan menghapusnya ?','$aksi?module=admin&act=hapus&id=$r[username]','','','','u','n','Self','Self')\" onMouseOver=\"self.status=''; return true\" onMouseOut=\"self.status=''; return true\"><i class='fa-solid fa-trash' aria-hidden='true'></i> Hapus</a>
+			 <td align=center><a type='button' class='btn btn-success margin' href=admin/editadmin/$r[username]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah </a> $hapus
              </td></tr>";
       $no++;
 	  $counter++;
@@ -95,6 +106,7 @@ switch($act){
 	$counter = 1;
     foreach ($hasil as $r) {
         $r = (array) $r;
+	$hapus = $deleteAction($r['username']);
 	if ($counter % 2 == 0) $warna = "dark";
 	else $warna = "light";
        echo "<tr class='".$warna."'>
@@ -102,8 +114,7 @@ switch($act){
 	         <td>$r[username]</td>
 	         <td>$r[nama_lengkap]</td>
 			 <td align=center>
-			 <a type='button' class='btn btn-success margin' href=admin/editadmin/$r[username]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah </a> &nbsp;
-	          <a type='button' class='btn btn-danger margin' href=\"JavaScript: confirmIt('Anda yakin akan menghapusnya ?','$aksi?module=admin&act=hapus&id=$r[username]','','','','u','n','Self','Self')\" onMouseOver=\"self.status=''; return true\" onMouseOut=\"self.status=''; return true\"><i class='fa-solid fa-trash' aria-hidden='true'></i> Hapus</a>
+			 <a type='button' class='btn btn-success margin' href=admin/editadmin/$r[username]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah </a> $hapus
              </td></tr>";
       $no++;
 	  $counter++;

@@ -8,23 +8,52 @@
    * Saweria.co : [Donasi Sekarang](https://saweria.co/januriawan)
    * Siapapun, berapapun, saya ucapkan terimakasih sebanyak-banyaknya.
 
-## Berikut tampilan sistem yang di buat.
+## Tampilan Chirex
 
-* Home
+![Beranda Chirex dengan menu navigasi, tombol Mulai diagnosis, dan ringkasan basis pengetahuan](docs/screenshots/beranda.png)
 
-![alt text](https://github.com/januriawan/Chirex.1.0/blob/master/Home%201.png)
-![alt text](https://github.com/januriawan/Chirex.1.0/blob/master/Home%202.png)
-![alt text](https://github.com/januriawan/Chirex.1.0/blob/master/Home%203.png)
-![alt text](https://github.com/januriawan/Chirex.1.0/blob/master/Home%205.png)
+<details>
+<summary>Diagnosis dan riwayat</summary>
 
-* Admin
+### Diagnosis
 
-![alt text](https://github.com/januriawan/Chirex.1.0/blob/master/Admin%201.png)
-![alt text](https://github.com/januriawan/Chirex.1.0/blob/master/Admin%202.png)
+![Formulir diagnosis dengan pilihan tingkat kepastian berwarna](docs/screenshots/diagnosis.png)
+
+### Riwayat
+
+![Daftar hasil konsultasi dengan nilai Certainty Factor dan diagram donat per penyakit](docs/screenshots/riwayat.png)
+
+</details>
+
+<details>
+<summary>Keterangan penyakit dan info harga</summary>
+
+### Keterangan penyakit
+
+![Kartu penyakit ayam dengan tombol Detail dan Saran](docs/screenshots/keterangan.png)
+
+### Info harga
+
+![Tab kategori unggas dan tabel harga rujukan telur ayam ras](docs/screenshots/harga.png)
+
+</details>
+
+<details>
+<summary>Login dan panel pakar</summary>
+
+### Login pakar
+
+![Formulir masuk pakar dengan kontrol untuk menampilkan kata sandi](docs/screenshots/login.png)
+
+### Panel pakar
+
+![Panel pakar pada halaman pengelolaan data penyakit](docs/screenshots/panel-pakar.png)
+
+</details>
 
 ## Menjalankan Chirex secara lokal
 
-Chirex menggunakan **PHP 8.1**, **Laravel 10**, dan **MySQL atau MariaDB**. Siapkan Composer dan ekstensi PHP `pdo_mysql`. PHP 8.1 dan Laravel 10 sudah melewati masa dukungan keamanan. Gunakan konfigurasi ini untuk pengembangan lokal. [PHP](https://www.php.net/eol.php) · [Laravel](https://laravel.com/docs/10.x/releases)
+Chirex menggunakan **Laravel 13**, **PHP 8.3 atau lebih baru**, dan **MySQL atau MariaDB**. Siapkan Composer dan ekstensi PHP `pdo_mysql`. [Persyaratan Laravel](https://laravel.com/docs/13.x/deployment#server-requirements)
 
 ### Siapkan database
 
@@ -43,32 +72,32 @@ Isi `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` sesuai database Anda. Contoh
 Setelah folder proyek terdaftar di Herd sebagai `chirex.test`, jalankan perintah berikut dari dalam folder proyek.
 
 ```sh
-herd isolate 8.1 --site=chirex
+herd isolate 8.4 --site=chirex
 herd php -v
 herd composer install
 ```
 
 Atur `APP_URL=http://chirex.test` di `.env`. Jika `APP_KEY` masih kosong, jalankan `herd php artisan key:generate`. Setelah mengubah `.env`, jalankan `herd php artisan config:clear` lalu buka [chirex.test](http://chirex.test).
 
-Jika halaman menampilkan pesan Composer bahwa PHP masih versi 7.4, jalankan ulang `herd isolate 8.1 --site=chirex`. Perintah ini mengatur versi PHP untuk domain Chirex. [Panduan Herd](https://herd.laravel.com/docs/macos/technology/php-versions#per-site-php-versions)
+Jika Composer melaporkan versi PHP di bawah 8.3, periksa versi domain Chirex dengan `herd php -v` dan jalankan ulang `herd isolate 8.4 --site=chirex`. [Panduan Herd](https://herd.laravel.com/docs/macos/technology/php-versions#per-site-php-versions)
 
 ### PHP MAMP dan server Artisan
 
-Sesuaikan jalur PHP dengan versi 8.1 yang terpasang di MAMP, lalu pasang dependensi.
+Ganti contoh jalur berikut dengan PHP 8.3 atau lebih baru yang terpasang di MAMP, lalu pasang dependensi.
 
 ```sh
-php81=/Applications/MAMP/bin/php/php8.1.29/bin/php
-"$php81" "$(command -v composer)" install
+chirex_php=/Applications/MAMP/bin/php/php8.3.x/bin/php
+"$chirex_php" "$(command -v composer)" install
 ```
 
-Atur `APP_URL=http://127.0.0.1:8000`. Jika `APP_KEY` masih kosong, jalankan `"$php81" artisan key:generate`.
+Atur `APP_URL=http://127.0.0.1:8000`. Jika `APP_KEY` masih kosong, jalankan `"$chirex_php" artisan key:generate`.
 
 ```sh
-"$php81" artisan config:clear
-"$php81" artisan serve --host=127.0.0.1 --port=8000
+"$chirex_php" artisan config:clear
+"$chirex_php" artisan serve --host=127.0.0.1 --port=8000
 ```
 
-Buka [127.0.0.1:8000](http://127.0.0.1:8000). Jika memakai Apache MAMP, pilih PHP 8.1, arahkan Document Root ke folder `public`, dan isi `APP_URL` sesuai alamat Apache.
+Buka [127.0.0.1:8000](http://127.0.0.1:8000). Jika memakai Apache MAMP, pilih PHP 8.3 atau lebih baru, arahkan Document Root ke folder `public`, dan isi `APP_URL` sesuai alamat Apache.
 
 ### Halaman aplikasi
 

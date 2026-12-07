@@ -34,10 +34,10 @@ $navGroups = $isAdminPage
     <base href="<?= e(url('/')) ?>/">
     <?php require __DIR__.'/theme-head.php'; ?>
     <?php if (!$isAdminPage && !$isLogin): ?>
-        <link rel="stylesheet" href="css/chirex.css?v=4">
+        <link rel="stylesheet" href="css/chirex.css?v=10">
     <?php endif; ?>
     <script src="aset/bootstrap-5.3.9/bootstrap.bundle.min.js" defer></script>
-    <script src="js/chirex.js" defer></script>
+    <script src="js/chirex.js?v=4" defer></script>
     <?php if (in_array($module, ['penyakit', 'post'], true)): ?>
         <script src="aset/jQuery-2.js"></script>
     <?php endif; ?>

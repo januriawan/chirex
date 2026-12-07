@@ -11,18 +11,126 @@
 .chirex-admin .sidebar-user .icon-button { width: 44px; }
 .chirex-admin .sidebar .nav-link { min-height: 44px; }
 .chirex-admin .topbar-actions .icon-button { width: 44px; }
-.chirex-admin .auth-header .text-link,
-.chirex-admin .auth-main-footer a { display: inline-flex; align-items: center; min-height: 44px; }
-.chirex-admin .auth-story-copy { margin: 0 auto; }
-.chirex-admin .auth-story-copy img {
+.chirex-admin .signin-shell {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    gap: 1.2rem;
+    width: min(100%, 73rem);
+    min-height: 100dvh;
+    margin-inline: auto;
+    padding: clamp(1rem, 3vw, 2.7rem);
+}
+.chirex-admin .signin-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+}
+.chirex-admin .signin-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 44px;
+    padding: .4rem .55rem;
+    border: 0;
+    border-radius: .45rem;
+    color: var(--td-blue-hover);
+    font-size: .875rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+.chirex-admin .signin-link:hover {
+    color: var(--td-blue-hover);
+    background: var(--td-mist);
+    text-decoration: underline;
+    text-underline-offset: .2em;
+}
+.chirex-admin .signin-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+    align-self: center;
+}
+.chirex-admin .signin-content { padding: clamp(1.2rem, 4.25vw, 3.5rem); }
+.chirex-admin .signin-title { margin-bottom: 1.6rem; }
+.chirex-admin .signin-title h1 { font-size: clamp(1.85rem, 3vw, 2.5rem); }
+.chirex-admin .signin-title p { margin-top: .5rem; color: var(--td-muted); }
+.chirex-admin .signin-content .field { margin-bottom: 1rem; }
+.chirex-admin .signin-content .field > label { font-size: .875rem; }
+.chirex-admin .signin-input { position: relative; }
+.chirex-admin .signin-input .form-control {
+    min-height: 50px;
+    padding: .65rem .8rem .65rem 2.55rem;
+    border-color: #7d899d;
+    background: var(--td-paper);
+    font-size: 1rem;
+}
+.chirex-admin .signin-password .form-control { padding-inline-end: 3.4rem; }
+.chirex-admin .signin-input-icon {
+    position: absolute;
+    top: 50%;
+    left: .9rem;
+    color: var(--td-muted);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+.chirex-admin .signin-password-toggle:not([hidden]) {
+    position: absolute;
+    inset: 3px 3px 3px auto;
+    display: grid;
+    width: 44px;
+    min-height: 44px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: .55rem;
+    background: transparent;
+    color: var(--td-blue-hover);
+    cursor: pointer;
+}
+.chirex-admin .signin-password-toggle:hover { background: var(--td-mist); }
+.chirex-admin .signin-submit { width: 100%; min-height: 48px; }
+.chirex-admin .signin-error { display: flex; align-items: baseline; gap: .55rem; }
+.chirex-admin .signin-support {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .15rem;
+    margin-top: 1rem;
+    border-top: 1px solid var(--td-line);
+    padding-top: .65rem;
+    color: var(--td-muted);
+}
+.chirex-admin .signin-photo {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: 100%;
+    margin: 0;
+    background: var(--td-blue);
+    color: white;
+}
+.chirex-admin .signin-photo-frame { position: relative; min-height: 0; }
+.chirex-admin .signin-photo img {
+    position: absolute;
+    inset: 0;
     display: block;
     width: 100%;
-    height: auto;
-    max-width: 32rem;
-    border-radius: var(--td-radius-card);
-    margin-bottom: 1.25rem;
+    height: 100%;
+    object-fit: cover;
+    object-position: 73% center;
 }
-.chirex-admin .auth-footer-link .btn { white-space: normal; }
+.chirex-admin .signin-photo figcaption {
+    padding: 1rem 1.3rem;
+    font-size: .92rem;
+    font-weight: 650;
+}
+.chirex-admin .signin-footer { display: flex; }
+
+@media (max-width: 767.98px) {
+    .chirex-admin .signin-shell { width: min(100%, 36rem); gap: .85rem; }
+    .chirex-admin .signin-panel { grid-template-columns: minmax(0, 1fr); }
+    .chirex-admin .signin-photo { display: none; }
+}
 
 .chirex-admin .admin-toolbar,
 .chirex-admin .admin-search {
@@ -47,7 +155,7 @@
 }
 .chirex-admin .legacy-data .table img { height: auto; }
 .chirex-admin .legacy-data .table .btn { min-height: 44px; padding: .55rem .65rem; }
-.chirex-admin .legacy-data .table td:last-child a.btn-danger {
+.chirex-admin .legacy-data .table td:last-child .btn-danger {
     --bs-btn-color: #942630;
     --bs-btn-bg: #fff4f5;
     --bs-btn-border-color: #b75d66;

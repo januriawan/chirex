@@ -102,9 +102,15 @@ class AdminController
         }
 
         if ($action === 'hapus') {
-            $query->delete();
-            if ($section === 'admin' && $id === $username) {
-                return $this->logout($request);
+            if ($section === 'admin') {
+                $deleted = $query->whereRaw('LOWER(username) <> ?', [Admin::PROTECTED_USERNAME])->delete();
+                abort_unless($deleted, 403);
+
+                if ($id === $username) {
+                    return $this->logout($request);
+                }
+            } else {
+                $query->delete();
             }
 
             return redirect($section);

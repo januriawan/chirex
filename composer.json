@@ -3,10 +3,10 @@
     "description": "Sistem pakar diagnosa penyakit ayam",
     "type": "project",
     "require": {
-        "php": "^8.1",
+        "php": "^8.3",
         "ext-pdo": "*",
         "ext-pdo_mysql": "*",
-        "laravel/framework": "^10.0"
+        "laravel/framework": "^13.44.1"
     },
     "autoload": {
         "psr-4": {
@@ -15,7 +15,7 @@
     },
     "config": {
         "platform": {
-            "php": "8.1.29"
+            "php": "8.3.0"
         },
         "sort-packages": true
     }
