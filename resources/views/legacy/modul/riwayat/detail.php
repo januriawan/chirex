@@ -1,51 +1,75 @@
-<title>Detail Riwayat - Chirexs 1.0</title>
 <?php
 
-$history = \Illuminate\Support\Facades\DB::table('hasil')->where('id_hasil', $id)->first();
-abort_unless($history, 404);
-$arcolor = ['#ffffff', '#cc66ff', '#019AFF', '#00CBFD', '#00FEFE', '#A4F804', '#FFFC00', '#FDCD01', '#FD9A01', '#FB6700'];
-$arkondisitext = \Illuminate\Support\Facades\DB::table('kondisi')->pluck('kondisi', 'id');
-$diseases = \Illuminate\Support\Facades\DB::table('penyakit')->get()->keyBy('kode_penyakit');
-$argejala = unserialize($history->gejala, ['allowed_classes' => false]) ?: [];
-$arpenyakit = unserialize($history->penyakit, ['allowed_classes' => false]) ?: [];
-$primary = $diseases->get($history->hasil_id);
-$gambar = $primary && $primary->gambar ? 'gambar/penyakit/'.$primary->gambar : 'gambar/noimage.png';
+use App\LegacyContent;
+use Illuminate\Support\Facades\DB;
 
-  echo "<div class='content'>
-	<h2 class='text text-primary'>Hasil Diagnosis &nbsp;&nbsp;<button id='print' onClick='window.print();' data-toggle='tooltip' data-placement='right' title='Klik tombol ini untuk mencetak hasil diagnosa'><i class='fa fa-print'></i> Cetak</button> </h2>
-		  <hr><table class='table table-bordered table-striped diagnosa'> 
-          <th width=8%>No</th>
-          <th width=10%>Kode</th>
-          <th>Gejala yang dialami (keluhan)</th>
-          <th width=20%>Pilihan</th>
-          </tr>";
-  $ig = 0;
-  foreach ($argejala as $key => $value) {
-    $kondisi = $value;
-    $ig++;
-    $gejala = $key;
-    $sql4 = \Illuminate\Support\Facades\DB::select("SELECT * FROM gejala where kode_gejala = ?", [$key]);
-    $r4 = (array) ($sql4[0] ?? null);
-    echo '<tr><td>' . $ig . '</td>';
-    echo '<td>G' . str_pad($key, 3, '0', STR_PAD_LEFT) . '</td>';
-    echo '<td><span class="hasil text text-primary">' . e($r4['nama_gejala'] ?? 'Gejala tidak tersedia') . "</span></td>";
-    echo '<td><span class="kondisipilih" style="color:' . ($arcolor[$kondisi] ?? '') . '">' . e($arkondisitext[$kondisi] ?? '') . "</span></td></tr>";
-  }
-  echo "</table><div class='well well-small'><img class='card-img-top img-bordered-sm' style='float:right; margin-left:15px;' src='" . e($gambar) . "' height=200><h3>Hasil Diagnosa</h3>";
-  echo "<div class='callout callout-default'>Jenis penyakit yang diderita adalah <b><h3 class='text text-success'>" . e($primary->nama_penyakit ?? 'Penyakit tidak tersedia') . "</b> / " . round((float) $history->hasil_nilai * 100, 2) . " % (" . e($history->hasil_nilai) . ")<br></h3>";
-  echo "</div></div><div class='box box-info box-solid'><div class='box-header with-border'><h3 class='box-title'>Detail</h3></div><div class='box-body'><h4>";
-  echo $primary->det_penyakit ?? '';
-  echo "</h4></div></div>
-          <div class='box box-warning box-solid'><div class='box-header with-border'><h3 class='box-title'>Saran</h3></div><div class='box-body'><h4>";
-  echo $primary->srn_penyakit ?? '';
-  echo "</h4></div></div>
-          <div class='box box-danger box-solid'><div class='box-header with-border'><h3 class='box-title'>Kemungkinan lain:</h3></div><div class='box-body'><h4>";
-  foreach ($arpenyakit as $code => $score) {
-    $other = $diseases->get($code);
-    if ($code != $history->hasil_id && $other) {
-      echo "<h4><i class='fa fa-caret-square-o-right'></i> ".e($other->nama_penyakit)." / ".round((float) $score * 100, 2)." % (".e($score).")</h4>";
-    }
-  }
-  echo "</div></div>
-		  </div>";
+$history = DB::table('hasil')->where('id_hasil', $id)->first();
+abort_unless($history, 404);
+
+$conditions = DB::table('kondisi')->pluck('kondisi', 'id');
+$diseases = DB::table('penyakit')->get()->keyBy('kode_penyakit');
+$selectedSymptoms = unserialize($history->gejala, ['allowed_classes' => false]) ?: [];
+$scores = unserialize($history->penyakit, ['allowed_classes' => false]) ?: [];
+$symptoms = DB::table('gejala')->whereIn('kode_gejala', array_keys($selectedSymptoms))->pluck('nama_gejala', 'kode_gejala');
+$primary = $diseases->get($history->hasil_id);
+$alternatives = array_intersect_key($scores, $diseases->all());
+unset($alternatives[$history->hasil_id]);
 ?>
+<header class="page-heading result-heading">
+    <div>
+        <h1>Hasil diagnosis</h1>
+        <p><?= e($history->tanggal) ?></p>
+    </div>
+    <button class="btn btn-outline-primary no-print" type="button" onclick="window.print()"><i class="fa-solid fa-print" aria-hidden="true"></i> Cetak hasil</button>
+</header>
+<section class="surface result-primary" aria-labelledby="result-name">
+    <?php if ($primary && $primary->gambar): ?>
+        <img src="gambar/penyakit/<?= e(rawurlencode($primary->gambar)) ?>" width="144" height="108" alt="">
+    <?php endif; ?>
+    <div>
+        <p>Kemungkinan utama</p>
+        <h2 id="result-name"><?= e($primary->nama_penyakit ?? 'Penyakit tidak tersedia') ?></h2>
+        <p class="result-score">Certainty Factor <?= e(round((float) $history->hasil_nilai * 100, 2)) ?>% (<?= e($history->hasil_nilai) ?>)</p>
+    </div>
+</section>
+
+<section class="surface result-section" aria-labelledby="selected-symptoms">
+    <h2 id="selected-symptoms">Gejala yang dipilih</h2>
+    <?php if ($selectedSymptoms): ?>
+        <table class="table align-middle">
+            <thead><tr><th scope="col">Gejala</th><th scope="col">Tingkat kepastian</th></tr></thead>
+            <tbody>
+            <?php foreach ($selectedSymptoms as $code => $condition): ?>
+                <tr>
+                    <td><?= e($symptoms[$code] ?? 'Gejala tidak tersedia') ?></td>
+                    <td><?= e($conditions[$condition] ?? 'Tidak tersedia') ?></td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php else: ?>
+        <p>Rincian gejala tidak tersedia untuk hasil ini.</p>
+    <?php endif; ?>
+</section>
+
+<?php if ($primary): ?>
+    <section class="surface result-section">
+        <h2>Detail penyakit</h2>
+        <?= LegacyContent::withLocalImages($primary->det_penyakit) ?>
+    </section>
+    <section class="surface result-section">
+        <h2>Saran penanganan</h2>
+        <?= LegacyContent::withLocalImages($primary->srn_penyakit) ?>
+    </section>
+<?php endif; ?>
+<?php if ($alternatives): ?>
+    <section class="surface result-section">
+        <h2>Kemungkinan lain</h2>
+        <ul class="mb-0">
+        <?php foreach ($alternatives as $code => $score): ?>
+            <li><?= e($diseases[$code]->nama_penyakit) ?> · <?= e(round((float) $score * 100, 2)) ?>%</li>
+        <?php endforeach; ?>
+        </ul>
+    </section>
+<?php endif; ?>
+<a class="btn btn-outline-primary no-print" href="riwayat">Kembali ke riwayat</a>

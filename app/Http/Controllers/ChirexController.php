@@ -10,12 +10,13 @@ use Illuminate\Support\Facades\Validator;
 
 class ChirexController
 {
+    private const ADMIN_PAGES = ['admin', 'gejala', 'password', 'pengetahuan', 'penyakit', 'post'];
+
     private const PAGES = [
         '' => 'welcome.php',
         'admin' => 'admin/admin.php',
         'bantuan' => 'bantuan.php',
         'diagnosa' => 'diagnosa/diagnosa.php',
-        'formlogin' => 'formlogin.php',
         'gejala' => 'gejala/gejala.php',
         'harga' => 'harga.php',
         'keterangan' => 'keterangan.php',
@@ -31,11 +32,11 @@ class ChirexController
     public function page(Request $request, ?string $section = null, ?string $action = null, ?string $record = null)
     {
         $module = $section ?? $request->query('module', '');
-        abort_unless(is_string($module) && isset(self::PAGES[$module]), 404);
+        abort_unless(is_string($module) && ($module === 'formlogin' || isset(self::PAGES[$module])), 404);
 
         $username = Auth::id();
-        if (in_array($module, ['admin', 'gejala', 'password', 'pengetahuan', 'penyakit', 'post'], true)
-            && $username === null) {
+        $isAdminPage = in_array($module, self::ADMIN_PAGES, true);
+        if ($isAdminPage && $username === null) {
             return redirect('formlogin');
         }
 
@@ -68,9 +69,13 @@ class ChirexController
                 : redirect('diagnosa')->withErrors(['kondisi' => 'Belum ada penyakit yang cocok. Periksa kembali pilihan gejala.']);
         }
 
-        return view('legacy.layout', [
+        $isLogin = $module === 'formlogin';
+        return view('layout', [
             'module' => $module,
-            'moduleView' => resource_path('views/legacy/modul/'.self::PAGES[$module]),
+            'isAdminPage' => $isAdminPage,
+            'moduleView' => $isLogin
+                ? resource_path('views/admin/login.php')
+                : resource_path('views/legacy/modul/'.self::PAGES[$module]),
             'act' => $act,
             'id' => $id,
             'offset' => $offset,

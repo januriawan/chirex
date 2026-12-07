@@ -1,128 +1,48 @@
-<title>Beranda - Chirexs 1.0</title>
-<?php 
-  $htgejala=\Illuminate\Support\Facades\DB::select("SELECT count(*) as total from gejala");
-	$dtgejala=(array) ($htgejala[0] ?? null); ?>
-	<div class='row'>
-        <div class='col-lg-3 col-xs-6'>
-          <!-- small box -->
-          <div class='small-box bg-aqua'>
-            <div class='inner'>
-              <h3> <?php echo $dtgejala["total"]; ?></h3>
-              <p>Total Gejala</p>
-            </div>
-            <div class='icon'>
-              <i class='ion ion-thermometer'></i>
-            </div>
-          </div>
-        </div>
-        <!-- ./col -->
-<?php 
-	$htpenyakit=\Illuminate\Support\Facades\DB::select("SELECT count(*) as total from penyakit");
-	  $dtpenyakit=(array) ($htpenyakit[0] ?? null); ?>
-        <div class="col-lg-3 col-xs-6">
-          <!-- small box -->
-          <div class="small-box bg-green">
-            <div class="inner">
-              <h3> <?php echo $dtpenyakit["total"]; ?></h3>
+<?php
 
-              <p>Total Penyakit</p>
-            </div>
-            <div class="icon">
-              <i class="ion ion-bug"></i>
-            </div>
-          </div>
-        </div>
-        <!-- ./col -->
-<?php 
-	$htpengetahuan=\Illuminate\Support\Facades\DB::select("SELECT count(*) as total from basis_pengetahuan");
-	  $dtpengetahuan=(array) ($htpengetahuan[0] ?? null); ?>
-        <div class="col-lg-3 col-xs-6">
-          <!-- small box -->
-          <div class="small-box bg-yellow">
-            <div class="inner">
-              <h3><?php echo $dtpengetahuan["total"]; ?></h3>
+use Illuminate\Support\Facades\DB;
 
-              <p>Total Pengetahuan</p>
-            </div>
-            <div class="icon">
-              <i class="ion ion-erlenmeyer-flask"></i>
-            </div>
-          </div>
+$statistics = [
+    'Gejala tercatat' => DB::table('gejala')->count(),
+    'Penyakit ayam' => DB::table('penyakit')->count(),
+    'Aturan pakar' => DB::table('basis_pengetahuan')->count(),
+    'Admin pakar' => DB::table('admin')->count(),
+];
+?>
+<section class="home-hero">
+    <div class="home-hero-copy">
+        <p class="hero-category">Metode Certainty Factor</p>
+        <h1>Diagnosis penyakit ayam</h1>
+        <p>Pilih gejala yang terlihat pada ayam, lalu lihat kemungkinan penyakit dan saran penanganan dari basis pengetahuan pakar.</p>
+        <div class="hero-actions">
+            <a class="btn td-button td-button--secondary" href="diagnosa">Mulai diagnosis <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+            <a class="btn td-button hero-secondary" href="riwayat">Lihat riwayat</a>
         </div>
-        <!-- ./col -->
-<?php 
-	$htadmin=\Illuminate\Support\Facades\DB::select("SELECT count(*) as total from admin");
-	  $dtadmin=(array) ($htadmin[0] ?? null); ?>
-        <div class="col-lg-3 col-xs-6">
-          <!-- small box -->
-          <div class="small-box bg-red">
-            <div class="inner">
-             <h3> <?php echo $dtadmin["total"]; ?></h3>
-              <p>Total Admin Pakar</p>
+    </div>
+    <img class="hero-photo" src="aset/banner/ayam-beranda.webp" width="770" height="500" fetchpriority="high" alt="Ayam berbulu putih dengan jengger merah">
+</section>
+
+<section class="knowledge" aria-labelledby="knowledge-title">
+    <h2 id="knowledge-title">Basis pengetahuan Chirex</h2>
+    <dl class="metric-strip knowledge-stats">
+        <?php foreach ($statistics as $label => $count): ?>
+            <div class="metric">
+                <dt class="metric-label"><?= e($label) ?></dt>
+                <dd class="metric-value"><?= e(number_format($count, 0, ',', '.')) ?></dd>
             </div>
-            <div class="icon">
-              <i class="ion ion-person-add"></i>
-            </div>
-          </div>
-        </div>
-        <!-- ./col -->
-      </div>
-<div id="carousel-example-generic" class="carousel slide" data-ride="carousel">
-                <ol class="carousel-indicators">
-                  <li data-target="#carousel-example-generic" data-slide-to="0" class=""></li>
-                  <li data-target="#carousel-example-generic" data-slide-to="1" class=""></li>
-                  <li data-target="#carousel-example-generic" data-slide-to="2" class="active"></li>
-                </ol>
-                <div class="carousel-inner">
-                  <div class="item active">
-                    <img src="aset/banner/ayam.jpg" alt="First slide">
-                    <div class="carousel-caption">
-                    </div>
-                  </div>
-                  <div class="item">
-                    <img src="aset/banner/telur.jpg" alt="Second slide">
-                    <div class="carousel-caption">
-                    </div>
-                  </div><!--
-                  <div class="item active">
-                    <img src="aset/banner/daging.jpg" alt="Third slide">
-                    <div class="carousel-caption">
-                    </div>
-                  </div>-->
-                </div> 
-                <a class="left carousel-control" href="#carousel-example-generic" data-slide="prev">
-                  <span class="fa fa-angle-left"></span>
-                </a>
-                <a class="right carousel-control" href="#carousel-example-generic" data-slide="next">
-                  <span class="fa fa-angle-right"></span>
-                </a>
-              </div>
-			  <br>
-            <div class="row">
-                <div class="col-sm-4 text-center padding wow fadeIn animated" data-wow-duration="1000ms" data-wow-delay="300ms" style="visibility: visible; animation-duration: 1000ms; animation-delay: 300ms; animation-name: fadeIn;">
-                    <div class="single-service">
-                     
-                            <img src="aset/banner/icon3.png" alt="">
-                      
-                        <h2>Aplikasi Responsif</h2>
-                        <p>Aplikasi sistem pakar ini dapat menyesuaikan ukuran perangkat anda, jadi walupun di akses melalui perangkat mobile tetap nyaman juga.</p>
-                    </div>
-                </div>
-                <div class="col-sm-4 text-center padding wow fadeIn animated" data-wow-duration="1000ms" data-wow-delay="600ms" style="visibility: visible; animation-duration: 1000ms; animation-delay: 600ms; animation-name: fadeIn;">
-                    <div class="single-service">
-                       
-                            <img src="aset/banner/icon2.png" alt="">
-                        
-                        <h2>Sahabat Peternak</h2>
-                        <p>Sistem Pakar ini terus di sesuaikan perhitungan diagnosanya, supaya akurasi terhadap penyakit yang diderita lebih sesuai dan  menjadi acuan peternak.</p>
-                    </div>
-                </div>
-                <div class="col-sm-4 text-center padding wow fadeIn animated" data-wow-duration="1000ms" data-wow-delay="900ms" style="visibility: visible; animation-duration: 1000ms; animation-delay: 900ms; animation-name: fadeIn;">
-                    <div class="single-service">
-                            <img src="aset/banner/icon1.png" alt="">
-                        <h2>Admin Pakar</h2>
-                        <p>Terdapat fitur admin pakar, untuk mengatur pengetahuan dan CF pakar, telah di sesuaikan tampilannya sehingga pakar bisa lebih mengeksplore aplikasi.</p>
-                    </div>
-                </div>
-            </div>
-        <div></div>
+        <?php endforeach; ?>
+    </dl>
+</section>
+
+<section class="home-links" aria-label="Panduan dan referensi">
+    <a href="bantuan">
+        <span class="stat-icon"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></span>
+        <span><strong>Panduan penggunaan</strong><small>Cara memilih gejala dan membaca hasil.</small></span>
+        <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
+    </a>
+    <a href="keterangan">
+        <span class="stat-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+        <span><strong>Keterangan penyakit</strong><small>Detail penyakit ayam dan saran penanganan.</small></span>
+        <i class="fa-solid fa-angle-right" aria-hidden="true"></i>
+    </a>
+</section>

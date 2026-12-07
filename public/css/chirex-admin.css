@@ -1,0 +1,110 @@
+.chirex-admin {
+    --bs-primary-rgb: 40, 85, 232;
+    --bs-link-color-rgb: 40, 85, 232;
+    --bs-link-hover-color-rgb: 32, 69, 194;
+}
+.chirex-admin .brand,
+.chirex-admin .kit-brand { gap: .4rem; }
+.chirex-admin .brand-dot,
+.chirex-admin .kit-brand-dot { margin-left: -.25rem; }
+.chirex-admin .sidebar-brand-row { margin-bottom: 0; }
+.chirex-admin .sidebar-user .icon-button { width: 44px; }
+.chirex-admin .sidebar .nav-link { min-height: 44px; }
+.chirex-admin .topbar-actions .icon-button { width: 44px; }
+.chirex-admin .auth-header .text-link,
+.chirex-admin .auth-main-footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.chirex-admin .auth-story-copy { margin: 0 auto; }
+.chirex-admin .auth-story-copy img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 32rem;
+    border-radius: var(--td-radius-card);
+    margin-bottom: 1.25rem;
+}
+.chirex-admin .auth-footer-link .btn { white-space: normal; }
+
+.chirex-admin .admin-toolbar,
+.chirex-admin .admin-search {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    gap: .65rem;
+}
+.chirex-admin .admin-toolbar { justify-content: space-between; margin-bottom: 1rem; }
+.chirex-admin .admin-search input { width: min(20rem, 70vw); }
+.chirex-admin .legacy-data { overflow-x: auto; }
+.chirex-admin .legacy-data .table {
+    --bs-table-color: var(--td-ink);
+    --bs-table-border-color: var(--td-line);
+    font-size: .85rem;
+}
+.chirex-admin .legacy-data .table thead { --bs-table-bg: var(--td-mist); }
+.chirex-admin .legacy-data .table :is(th, td) { padding: .7rem; vertical-align: middle; }
+.chirex-admin .legacy-data .table td:last-child:has(a.btn) {
+    min-width: 10rem;
+    white-space: nowrap;
+}
+.chirex-admin .legacy-data .table img { height: auto; }
+.chirex-admin .legacy-data .table .btn { min-height: 44px; padding: .55rem .65rem; }
+.chirex-admin .legacy-data .table td:last-child a.btn-danger {
+    --bs-btn-color: #942630;
+    --bs-btn-bg: #fff4f5;
+    --bs-btn-border-color: #b75d66;
+    --bs-btn-hover-bg: #942630;
+    --bs-btn-hover-border-color: #942630;
+}
+.chirex-admin .legacy-data .btn-success {
+    --bs-btn-bg: var(--td-blue);
+    --bs-btn-border-color: var(--td-blue);
+    --bs-btn-hover-bg: var(--td-blue-hover);
+    --bs-btn-hover-border-color: var(--td-blue-hover);
+}
+.chirex-admin .form-control { border-color: #7d899d; }
+.chirex-admin .legacy-data .paging { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
+.chirex-admin .legacy-data .paging :is(a, .current, .disabled) {
+    display: inline-grid;
+    place-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: .5rem;
+    border: 1px solid var(--td-line);
+    border-radius: 10px;
+}
+.chirex-admin .legacy-data .paging .current { color: white; background: var(--td-blue); }
+.chirex-admin .password-panel { max-width: 34rem; padding: 1.4rem; }
+
+@media (max-width: 991.98px) {
+    .chirex-admin .app-frame { margin-left: 0; }
+    .chirex-admin .mobile-menu {
+        display: inline-flex;
+        align-items: center;
+        gap: .45rem;
+        width: auto;
+        padding-inline: .7rem;
+    }
+    .chirex-admin .sidebar-close { display: inline-grid; }
+    .chirex-admin .sidebar.offcanvas-lg {
+        --bs-offcanvas-width: min(300px, calc(100vw - 36px));
+        width: var(--bs-offcanvas-width);
+        height: 100dvh;
+        z-index: var(--bs-offcanvas-zindex, 1045);
+    }
+    .chirex-admin .sidebar.offcanvas-lg:is(.show, .showing, .hiding) {
+        visibility: visible;
+        pointer-events: auto;
+        transition: transform .25s ease;
+    }
+    .chirex-admin .sidebar.offcanvas-lg:is(.show, .showing):not(.hiding) { transform: none; }
+}
+@media (min-width: 992px) {
+    .chirex-admin .sidebar.offcanvas-lg {
+        position: fixed;
+        height: 100dvh !important;
+        border-right: 1px solid var(--td-line) !important;
+        background: white !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .chirex-admin .sidebar.offcanvas-lg:is(.show, .showing, .hiding) { transition: none; }
+}

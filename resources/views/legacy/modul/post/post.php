@@ -1,4 +1,3 @@
-<title>Post - Chirexs 1.0</title>
 <script type="text/javascript">
     function Blank_TextField_Validator()
     {
@@ -6,16 +5,6 @@
       {
         alert("Nama Post tidak boleh kosong !");
         text_form.nama_post.focus();
-        return (false);
-      }
-      return (true);
-    }
-    function Blank_TextField_Validator_Cari()
-    {
-      if (text_form.keyword.value == "")
-      {
-        alert("Isi dulu keyword pencarian !");
-        text_form.keyword.focus();
         return (false);
       }
       return (true);
@@ -33,16 +22,13 @@ switch ($act) {
             $offset = 0;
         }
         $tampil = \Illuminate\Support\Facades\DB::select("SELECT * FROM post ORDER BY kode_post");
-        echo "<form method=POST action='?module=post' name=text_form onsubmit='return Blank_TextField_Validator_Cari()'>$csrfField
-          <br><br><table class='table table-bordered'>
-		  <tr><td><input class='btn bg-olive margin' type=button name=tambah value='Tambah Post' onclick=\"window.location.href='post/tambahpost';\"><input type=text name='keyword' style='margin-left: 10px;' placeholder='Ketik dan tekan cari...' class='form-control' value='".e($keyword)."' /> <input class='btn bg-olive margin' type=submit value='   Cari   ' name=Go></td> </tr>
-          </table></form>";
+        require dirname(__DIR__, 2).'/admin-toolbar.php';
         $baris = count($tampil);
         if ($keyword !== '') {
             $numrows = count(\Illuminate\Support\Facades\DB::select("SELECT * FROM post where nama_post like ?", ['%'.$keyword.'%']));
             if ($numrows > 0) {
                 echo "<div class='alert alert-success alert-dismissible'>
-                <h4><i class='icon fa fa-check'></i> Sukses!</h4>
+                <h4><i class='fa-solid fa-check'></i> Sukses!</h4>
                 Post yang anda cari di temukan.
               </div>";
                 $i = 1;
@@ -71,8 +57,8 @@ switch ($act) {
 			 <td>$r[nama_post]</td>
 			 <td>$r[det_post]</td>
 			 <td>$r[srn_post]</td>
-			 <td align=center><a type='button' class='btn btn-success margin' href=post/editpost/$r[kode_post]><i class='fa fa-pencil-square-o' aria-hidden='true'></i> Ubahx </a> &nbsp;
-	          <a type='button' class='btn btn-danger margin' href=\"JavaScript: confirmIt('Anda yakin akan menghapusnya ?','$aksi?module=post&act=hapus&id=$r[kode_post]','','','','u','n','Self','Self')\" onMouseOver=\"self.status=''; return true\" onMouseOut=\"self.status=''; return true\"> <i class='fa fa-trash-o' aria-hidden='true'></i> Hapus</a>
+			 <td align=center><a type='button' class='btn btn-success margin' href=post/editpost/$r[kode_post]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubahx </a> &nbsp;
+	          <a type='button' class='btn btn-danger margin' href=\"JavaScript: confirmIt('Anda yakin akan menghapusnya ?','$aksi?module=post&act=hapus&id=$r[kode_post]','','','','u','n','Self','Self')\" onMouseOver=\"self.status=''; return true\" onMouseOut=\"self.status=''; return true\"> <i class='fa-solid fa-trash' aria-hidden='true'></i> Hapus</a>
              </td></tr>";
                     $no++;
                     $counter++;
@@ -81,7 +67,7 @@ switch ($act) {
             }
             else {
                 echo "<div class='alert alert-danger alert-dismissible'>
-                <h4><i class='icon fa fa-ban'></i> Gagal!</h4>
+                <h4><i class='fa-solid fa-ban'></i> Gagal!</h4>
                 Maaf, Post yang anda cari tidak ditemukan , silahkan inputkan dengan benar dan cari kembali.
               </div>";
             }
@@ -115,9 +101,9 @@ switch ($act) {
 			 <td>$r[det_post]</td>
 			 <td>$r[srn_post]</td>
 			 <td align=center>
-			 <a type='button' class='btn btn-success margin' href=post/editpost/$r[kode_post]><i class='fa fa-pencil-square-o' aria-hidden='true'></i> Ubah </a> &nbsp;
+			 <a type='button' class='btn btn-success margin' href=post/editpost/$r[kode_post]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah </a> &nbsp;
 	          <a type='button' class='btn btn-danger margin' href=\"JavaScript: confirmIt('Anda yakin akan menghapusnya ?','$aksi?module=post&act=hapus&id=$r[kode_post]','','','','u','n','Self','Self')\" onMouseOver=\"self.status=''; return true\" onMouseOut=\"self.status=''; return true\">
-			  <i class='fa fa-trash-o' aria-hidden='true'></i> Hapus</a>
+			  <i class='fa-solid fa-trash' aria-hidden='true'></i> Hapus</a>
              </td></tr>";
                     $no++;
                     $counter++;

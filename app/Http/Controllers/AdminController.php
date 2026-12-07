@@ -52,7 +52,7 @@ class AdminController
         Auth::login($admin);
         $request->session()->regenerate();
 
-        return redirect('/');
+        return redirect('admin');
     }
 
     public function logout(Request $request)
