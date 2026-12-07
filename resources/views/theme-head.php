@@ -10,4 +10,4 @@
 <?php if ($standalone): ?>
     <link rel="stylesheet" href="<?= e(asset('aset/sami-admin/assets/css/kit.css')) ?>">
 <?php endif; ?>
-<link rel="stylesheet" href="<?= e(asset('css/chirex-admin.css')) ?>?v=2">
+<link rel="stylesheet" href="<?= e(asset('css/chirex-admin.css')) ?>?v=5">

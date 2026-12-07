@@ -3,10 +3,10 @@
 use Illuminate\Support\Facades\DB;
 
 $statistics = [
-    'Gejala tercatat' => DB::table('gejala')->count(),
-    'Penyakit ayam' => DB::table('penyakit')->count(),
-    'Aturan pakar' => DB::table('basis_pengetahuan')->count(),
-    'Admin pakar' => DB::table('admin')->count(),
+    'Gejala tercatat' => ['list-check', DB::table('gejala')->count()],
+    'Penyakit ayam' => ['notes-medical', DB::table('penyakit')->count()],
+    'Aturan pakar' => ['database', DB::table('basis_pengetahuan')->count()],
+    'Admin pakar' => ['users', DB::table('admin')->count()],
 ];
 ?>
 <section class="home-hero">
@@ -25,10 +25,13 @@ $statistics = [
 <section class="knowledge" aria-labelledby="knowledge-title">
     <h2 id="knowledge-title">Basis pengetahuan Chirex</h2>
     <dl class="metric-strip knowledge-stats">
-        <?php foreach ($statistics as $label => $count): ?>
+        <?php foreach ($statistics as $label => [$icon, $count]): ?>
             <div class="metric">
                 <dt class="metric-label"><?= e($label) ?></dt>
-                <dd class="metric-value"><?= e(number_format($count, 0, ',', '.')) ?></dd>
+                <dd class="metric-value">
+                    <span><?= e(number_format($count, 0, ',', '.')) ?></span>
+                    <span class="stat-icon" aria-hidden="true"><i class="fa-solid fa-<?= e($icon) ?>"></i></span>
+                </dd>
             </div>
         <?php endforeach; ?>
     </dl>

@@ -34,10 +34,10 @@ $navGroups = $isAdminPage
     <base href="<?= e(url('/')) ?>/">
     <?php require __DIR__.'/theme-head.php'; ?>
     <?php if (!$isAdminPage && !$isLogin): ?>
-        <link rel="stylesheet" href="css/chirex.css?v=10">
+        <link rel="stylesheet" href="css/chirex.css?v=12">
     <?php endif; ?>
     <script src="aset/bootstrap-5.3.9/bootstrap.bundle.min.js" defer></script>
-    <script src="js/chirex.js?v=4" defer></script>
+    <script src="js/chirex.js?v=5" defer></script>
     <?php if (in_array($module, ['penyakit', 'post'], true)): ?>
         <script src="aset/jQuery-2.js"></script>
     <?php endif; ?>
@@ -103,17 +103,21 @@ $navGroups = $isAdminPage
             <div class="topbar-breadcrumb"><span><?= $isAdminPage ? 'Panel pakar' : 'Chirex' ?></span><i class="fa-solid fa-angle-right" aria-hidden="true"></i><strong><?= e($pageTitle) ?></strong></div>
             <div class="topbar-actions">
                 <?php if (!$isAdminPage && $username !== null): ?>
-                    <a href="admin" class="btn td-button td-button--secondary">Panel pakar</a>
+                    <a href="admin" class="btn panel-access">
+                        <span class="panel-access-icon" aria-hidden="true"><i class="fa-solid fa-table-columns"></i></span>
+                        <span>Panel pakar</span>
+                        <i class="fa-solid fa-arrow-right panel-access-arrow" aria-hidden="true"></i>
+                    </a>
                 <?php else: ?>
                     <a href="bantuan" class="btn icon-button icon-button--plain" aria-label="Bantuan" title="Bantuan"><i class="fa-solid fa-circle-question" aria-hidden="true"></i></a>
                 <?php endif; ?>
             </div>
         </header>
         <main class="main-content" id="main-content" tabindex="-1">
-            <?php if ($errors->any()): ?>
+            <?php if ($module !== 'password' && $errors->any()): ?>
                 <div class="alert alert-danger" role="alert"><?= e($errors->first()) ?></div>
             <?php endif; ?>
-            <?php if (session('status')): ?>
+            <?php if ($module !== 'password' && session('status')): ?>
                 <div class="alert alert-success" role="status"><?= e(session('status')) ?></div>
             <?php endif; ?>
             <?php if ($isAdminPage && $module !== 'password'): ?>

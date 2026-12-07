@@ -59,7 +59,7 @@ switch($act){
               <th>Gejala</th>
               <th>MB</th>
               <th>MD</th>
-              <th width='21%'>Aksi</th>
+              <th scope='col' class='admin-action-cell'>Aksi</th>
             </tr>
           </thead>
 		  <tbody>"; 
@@ -78,9 +78,8 @@ switch($act){
 			 <td>$rgejala[nama_gejala]</td>
 			 <td align=center>$r[mb]</td>
 			 <td align=center>$r[md]</td>
-			 <td align=center><a type='button' class='btn btn-success margin' href=pengetahuan/editpengetahuan/$r[kode_pengetahuan]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah </a> &nbsp;
-	          <a type='button' class='btn btn-danger margin' href=\"JavaScript: confirmIt('Anda yakin akan menghapusnya ?','$aksi?module=pengetahuan&act=hapus&id=$r[kode_pengetahuan]','','','','u','n','Self','Self')\" onMouseOver=\"self.status=''; return true\" onMouseOut=\"self.status=''; return true\"><i class='fa-solid fa-trash' aria-hidden='true'></i> Hapus</a>
-             </td></tr>";
+			 <td class='admin-action-cell'><div class='admin-row-actions'><a class='btn btn-success admin-compact-button' href=pengetahuan/editpengetahuan/$r[kode_pengetahuan]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah</a>
+	          <a type='button' class='btn btn-danger admin-compact-button' href=\"JavaScript: confirmIt('Anda yakin akan menghapusnya ?','$aksi?module=pengetahuan&act=hapus&id=$r[kode_pengetahuan]','','','','u','n','Self','Self')\" onMouseOver=\"self.status=''; return true\" onMouseOut=\"self.status=''; return true\"><i class='fa-solid fa-trash' aria-hidden='true'></i> Hapus</a></div></td></tr>";
       $no++;
 	  $counter++;
     }
@@ -103,7 +102,7 @@ switch($act){
               <th>Gejala</th>
               <th>MB</th>
               <th>MD</th>
-              <th width='21%'>Aksi</th>
+              <th scope='col' class='admin-action-cell'>Aksi</th>
             </tr>
           </thead>
 		  <tbody>
@@ -126,11 +125,9 @@ switch($act){
 			 <td>$rgejala[nama_gejala]</td>
 			 <td align=center>$r[mb]</td>
 			 <td align=center>$r[md]</td>
-			 <td align=center>
-			 <a type='button' class='btn btn-success margin' href=pengetahuan/editpengetahuan/$r[kode_pengetahuan]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah </a> &nbsp;
-	          <a type='button' class='btn btn-danger margin' href=\"JavaScript: confirmIt('Anda yakin akan menghapusnya ?','$aksi?module=pengetahuan&act=hapus&id=$r[kode_pengetahuan]','','','','u','n','Self','Self')\" onMouseOver=\"self.status=''; return true\" onMouseOut=\"self.status=''; return true\">
-			  <i class='fa-solid fa-trash' aria-hidden='true'></i> Hapus</a>
-             </td></tr>";
+			 <td class='admin-action-cell'><div class='admin-row-actions'><a class='btn btn-success admin-compact-button' href=pengetahuan/editpengetahuan/$r[kode_pengetahuan]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah</a>
+	          <a type='button' class='btn btn-danger admin-compact-button' href=\"JavaScript: confirmIt('Anda yakin akan menghapusnya ?','$aksi?module=pengetahuan&act=hapus&id=$r[kode_pengetahuan]','','','','u','n','Self','Self')\" onMouseOver=\"self.status=''; return true\" onMouseOut=\"self.status=''; return true\">
+			  <i class='fa-solid fa-trash' aria-hidden='true'></i> Hapus</a></div></td></tr>";
       $no++;
 	  $counter++;
     }
@@ -213,8 +210,8 @@ switch($act){
 		echo	"</select></td></tr>
 		<tr><td>MB</td><td><input autocomplete='off' placeholder='Masukkan MB' type=text class='form-control' name='mb' size=15 ></td></tr>
 		<tr><td>MD</td><td><input autocomplete='off' placeholder='Masukkan MD' type=text class='form-control' name='md' size=15 ></td></tr>
-		  <tr><td></td><td><input class='btn btn-success' type=submit name=submit value='Simpan' >
-		  <input class='btn btn-danger' type=button name=batal value='Batal' onclick=\"window.location.href='?module=pengetahuan';\"></td></tr>
+		  <tr><td></td><td><input class='btn btn-success admin-compact-button' type=submit name=submit value='Simpan' >
+		  <input class='btn td-button td-button--secondary admin-compact-button' type=button name=batal value='Batal' onclick=\"window.location.href='?module=pengetahuan';\"></td></tr>
           </table></form>";
      break;
     
@@ -246,8 +243,8 @@ switch($act){
 		echo	"</select></td></tr>
 		<tr><td>MB</td><td><input autocomplete='off' placeholder='Masukkan MB' type=text class='form-control' name='mb' size=15 value='$r[mb]'></td></tr>
 		<tr><td>MD</td><td><input autocomplete='off' placeholder='Masukkan MD' type=text class='form-control' name='md' size=15 value='$r[md]'></td></tr>
-          <tr><td></td><td><input class='btn btn-success' type=submit name=submit value='Simpan' >
-		  <input class='btn btn-danger' type=button name=batal value='Batal' onclick=\"window.location.href='?module=pengetahuan';\"></td></tr>
+          <tr><td></td><td><input class='btn btn-success admin-compact-button' type=submit name=submit value='Simpan' >
+		  <input class='btn td-button td-button--secondary admin-compact-button' type=button name=batal value='Batal' onclick=\"window.location.href='?module=pengetahuan';\"></td></tr>
           </table></form>";
     break;  
 }

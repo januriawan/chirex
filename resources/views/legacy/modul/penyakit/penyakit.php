@@ -41,7 +41,7 @@
               <th>Nama Penyakit</th>
 			  <th>Detail Penyakit</th>
 			  <th>Saran Penyakit</th>
-              <th>Aksi</th>
+              <th scope='col' class='admin-action-cell'>Aksi</th>
             </tr>
           </thead>
 		  <tbody>";
@@ -59,9 +59,8 @@
 			 <td>$r[nama_penyakit]</td>
 			 <td>$r[det_penyakit]</td>
 			 <td>$r[srn_penyakit]</td>
-			 <td align=center><a type='button' class='btn btn-block btn-success' href=penyakit/editpenyakit/$r[kode_penyakit]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah </a> &nbsp;
-	          <a type='button' class='btn btn-block btn-danger' href=\"JavaScript: confirmIt('Anda yakin akan menghapusnya ?','$aksi?module=penyakit&act=hapus&id=$r[kode_penyakit]','','','','u','n','Self','Self')\" onMouseOver=\"self.status=''; return true\" onMouseOut=\"self.status=''; return true\"> <i class='fa-solid fa-trash' aria-hidden='true'></i> Hapus</a>
-             </td></tr>";
+			 <td class='admin-action-cell'><div class='admin-row-actions'><a class='btn btn-success admin-compact-button' href=penyakit/editpenyakit/$r[kode_penyakit]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah</a>
+	          <a type='button' class='btn btn-danger admin-compact-button' href=\"JavaScript: confirmIt('Anda yakin akan menghapusnya ?','$aksi?module=penyakit&act=hapus&id=$r[kode_penyakit]','','','','u','n','Self','Self')\" onMouseOver=\"self.status=''; return true\" onMouseOut=\"self.status=''; return true\"> <i class='fa-solid fa-trash' aria-hidden='true'></i> Hapus</a></div></td></tr>";
             $no++;
             $counter++;
           }
@@ -83,7 +82,7 @@
               <th>Nama Penyakit</th>
 			  <th>Detail Penyakit</th>
 			  <th>Saran Penyakit</th>
-              <th>Aksi</th>
+              <th scope='col' class='admin-action-cell'>Aksi</th>
             </tr>
           </thead>
 		  <tbody>
@@ -103,11 +102,9 @@
 			 <td>$r[nama_penyakit]</td>
 			 <td>$r[det_penyakit]</td>
 			 <td>$r[srn_penyakit]</td>
-			 <td align=center>
-			 <a type='button' class='btn btn-block btn-success' href=penyakit/editpenyakit/$r[kode_penyakit]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah </a> &nbsp;
-	          <a type='button' class='btn btn-block btn-danger' href=\"JavaScript: confirmIt('Anda yakin akan menghapusnya ?','$aksi?module=penyakit&act=hapus&id=$r[kode_penyakit]','','','','u','n','Self','Self')\" onMouseOver=\"self.status=''; return true\" onMouseOut=\"self.status=''; return true\">
-			  <i class='fa-solid fa-trash' aria-hidden='true'></i> Hapus</a>
-             </td></tr>";
+			 <td class='admin-action-cell'><div class='admin-row-actions'><a class='btn btn-success admin-compact-button' href=penyakit/editpenyakit/$r[kode_penyakit]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah</a>
+	          <a type='button' class='btn btn-danger admin-compact-button' href=\"JavaScript: confirmIt('Anda yakin akan menghapusnya ?','$aksi?module=penyakit&act=hapus&id=$r[kode_penyakit]','','','','u','n','Self','Self')\" onMouseOver=\"self.status=''; return true\" onMouseOut=\"self.status=''; return true\">
+			  <i class='fa-solid fa-trash' aria-hidden='true'></i> Hapus</a></div></td></tr>";
             $no++;
             $counter++;
           }
@@ -160,8 +157,8 @@
 		  <tr><td width=120>Detail Penyakit</td><td> <textarea rows='4' cols='50' class='form-control' name='det_penyakit'type=text placeholder='Masukkan detail penyakit baru...'></textarea></td></tr>
 		  <tr><td width=120>Saran Penyakit</td><td><textarea rows='4' cols='50' class='form-control' name='srn_penyakit'type=text placeholder='Masukkan saran penyakit baru...'></textarea></td></tr>
           <tr><td width=120>Gambar Post</td><td>Upload Gambar (Ukuran Maks = 1 MB) : <input type='file' class='form-control' name='gambar' required /></td></tr>		  
-          <tr><td></td><td><input class='btn btn-success' type=submit name=submit value='Simpan' >
-		  <input class='btn btn-danger' type=button name=batal value='Batal' onclick=\"window.location.href='?module=penyakit';\"></td></tr>
+          <tr><td></td><td><input class='btn btn-success admin-compact-button' type=submit name=submit value='Simpan' >
+		  <input class='btn td-button td-button--secondary admin-compact-button' type=button name=batal value='Batal' onclick=\"window.location.href='?module=penyakit';\"></td></tr>
           </table></form>";
       break;
 
@@ -183,8 +180,8 @@
 		  <tr><td width=120>Saran Penyakit</td><td><textarea rows='4' cols='50' type=text class='form-control' name='srn_penyakit'>$r[srn_penyakit]</textarea></td></tr>
           <tr><td width=120>Gambar Post</td><td>Upload Gambar (Ukuran Maks = 1 MB) : <input id='upload' type='file' class='form-control' name='gambar' required /></td></tr>
           <tr><td></td><td><img id='preview' src='$gambar' width=200></td></tr>          
-          <tr><td></td><td><input class='btn btn-success' type=submit name=submit value='Simpan' >
-		  <input class='btn btn-danger' type=button name=batal value='Batal' onclick=\"window.location.href='?module=penyakit';\"></td></tr>
+          <tr><td></td><td><input class='btn btn-success admin-compact-button' type=submit name=submit value='Simpan' >
+		  <input class='btn td-button td-button--secondary admin-compact-button' type=button name=batal value='Batal' onclick=\"window.location.href='?module=penyakit';\"></td></tr>
           </table></form>";
       break;
   }

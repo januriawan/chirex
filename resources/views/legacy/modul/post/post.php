@@ -39,7 +39,7 @@ switch ($act) {
               <th>Nama Post</th>
 			  <th>Detail Post</th>
 			  <th>Saran Post</th>
-              <th>Aksi</th>
+              <th scope='col' class='admin-action-cell'>Aksi</th>
             </tr>
           </thead>
 		  <tbody>";
@@ -57,9 +57,8 @@ switch ($act) {
 			 <td>$r[nama_post]</td>
 			 <td>$r[det_post]</td>
 			 <td>$r[srn_post]</td>
-			 <td align=center><a type='button' class='btn btn-success margin' href=post/editpost/$r[kode_post]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubahx </a> &nbsp;
-	          <a type='button' class='btn btn-danger margin' href=\"JavaScript: confirmIt('Anda yakin akan menghapusnya ?','$aksi?module=post&act=hapus&id=$r[kode_post]','','','','u','n','Self','Self')\" onMouseOver=\"self.status=''; return true\" onMouseOut=\"self.status=''; return true\"> <i class='fa-solid fa-trash' aria-hidden='true'></i> Hapus</a>
-             </td></tr>";
+			 <td class='admin-action-cell'><div class='admin-row-actions'><a class='btn btn-success admin-compact-button' href=post/editpost/$r[kode_post]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah</a>
+	          <a type='button' class='btn btn-danger admin-compact-button' href=\"JavaScript: confirmIt('Anda yakin akan menghapusnya ?','$aksi?module=post&act=hapus&id=$r[kode_post]','','','','u','n','Self','Self')\" onMouseOver=\"self.status=''; return true\" onMouseOut=\"self.status=''; return true\"> <i class='fa-solid fa-trash' aria-hidden='true'></i> Hapus</a></div></td></tr>";
                     $no++;
                     $counter++;
                 }
@@ -81,7 +80,7 @@ switch ($act) {
               <th>Nama Post</th>
 			  <th>Detail Post</th>
 			  <th>Saran Post</th>
-              <th>Aksi</th>
+              <th scope='col' class='admin-action-cell'>Aksi</th>
             </tr>
           </thead>
 		  <tbody>
@@ -100,11 +99,9 @@ switch ($act) {
 			 <td>$r[nama_post]</td>
 			 <td>$r[det_post]</td>
 			 <td>$r[srn_post]</td>
-			 <td align=center>
-			 <a type='button' class='btn btn-success margin' href=post/editpost/$r[kode_post]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah </a> &nbsp;
-	          <a type='button' class='btn btn-danger margin' href=\"JavaScript: confirmIt('Anda yakin akan menghapusnya ?','$aksi?module=post&act=hapus&id=$r[kode_post]','','','','u','n','Self','Self')\" onMouseOver=\"self.status=''; return true\" onMouseOut=\"self.status=''; return true\">
-			  <i class='fa-solid fa-trash' aria-hidden='true'></i> Hapus</a>
-             </td></tr>";
+			 <td class='admin-action-cell'><div class='admin-row-actions'><a class='btn btn-success admin-compact-button' href=post/editpost/$r[kode_post]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah</a>
+	          <a type='button' class='btn btn-danger admin-compact-button' href=\"JavaScript: confirmIt('Anda yakin akan menghapusnya ?','$aksi?module=post&act=hapus&id=$r[kode_post]','','','','u','n','Self','Self')\" onMouseOver=\"self.status=''; return true\" onMouseOut=\"self.status=''; return true\">
+			  <i class='fa-solid fa-trash' aria-hidden='true'></i> Hapus</a></div></td></tr>";
                     $no++;
                     $counter++;
                 }
@@ -157,8 +154,8 @@ switch ($act) {
 		  <tr><td width=120>Detail Post</td><td> <textarea id='editor1' rows='4' cols='50' class='form-control' name='det_post'type=text placeholder='Masukkan detail post baru...'></textarea></td></tr>
 		  <tr><td width=120>Saran Post</td><td><textarea id='editor2' rows='4' cols='50' class='form-control' name='srn_post'type=text placeholder='Masukkan saran post baru...'></textarea></td></tr>
 		  <tr><td width=120>Gambar Post</td><td>Upload Gambar (Ukuran Maks = 1 MB) : <input type='file' class='form-control' name='gambar' required /></td></tr>
-		  <tr><td></td><td><input class='btn btn-success' type=submit name=submit value='Simpan' >
-		  <input class='btn btn-danger' type=button name=batal value='Batal' onclick=\"window.location.href='?module=post';\"></td></tr>
+		  <tr><td></td><td><input class='btn btn-success admin-compact-button' type=submit name=submit value='Simpan' >
+		  <input class='btn td-button td-button--secondary admin-compact-button' type=button name=batal value='Batal' onclick=\"window.location.href='?module=post';\"></td></tr>
           </table></form>";
         break;
 
@@ -180,8 +177,8 @@ switch ($act) {
 		  <tr><td width=120>Saran Post</td><td><textarea id='editor2' rows='4' cols='50' type=text class='form-control' name='srn_post'>$r[srn_post]</textarea></td></tr>
           <tr><td width=120>Gambar Post</td><td>Upload Gambar (Ukuran Maks = 1 MB) : <input id='upload' type='file' class='form-control' name='gambar' required /></td></tr>
           <tr><td></td><td><img id='preview' src='$gambar' width=200></td></tr>
-          <tr><td></td><td><input class='btn btn-success' type=submit name=submit value='Simpan' >
-		  <input class='btn btn-danger' type=button name=batal value='Batal' onclick=\"window.location.href='?module=post';\"></td></tr>
+          <tr><td></td><td><input class='btn btn-success admin-compact-button' type=submit name=submit value='Simpan' >
+		  <input class='btn td-button td-button--secondary admin-compact-button' type=button name=batal value='Batal' onclick=\"window.location.href='?module=post';\"></td></tr>
           </table></form>";
         break;
 }

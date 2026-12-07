@@ -29,7 +29,7 @@ $deleteAction = static function (string $username) use ($aksi): string {
     $url = $aksi.'?'.http_build_query(['module' => 'admin', 'act' => 'hapus', 'id' => $username]);
     $handler = "confirmIt('Anda yakin akan menghapusnya ?', ".\Illuminate\Support\Js::from($url).")";
 
-    return '<button type="button" class="btn btn-danger margin" onclick="'.e($handler).'">'
+    return '<button type="button" class="btn btn-danger admin-compact-button" onclick="'.e($handler).'">'
         .'<i class="fa-solid fa-trash" aria-hidden="true"></i> Hapus</button>';
 };
 switch($act){
@@ -57,7 +57,7 @@ switch($act){
               <th>No</th>
               <th>Username</th>
               <th>Nama Lengkap</th>
-              <th width='21%'>Aksi</th>
+              <th scope='col' class='admin-action-cell'>Aksi</th>
             </tr>
           </thead>
 		  <tbody>"; 
@@ -73,8 +73,7 @@ switch($act){
 			 <td align=center>$no</td>
 	         <td>$r[username]</td>
 	         <td>$r[nama_lengkap]</td>
-			 <td align=center><a type='button' class='btn btn-success margin' href=admin/editadmin/$r[username]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah </a> $hapus
-             </td></tr>";
+			 <td class='admin-action-cell'><div class='admin-row-actions'><a class='btn btn-success admin-compact-button' href=admin/editadmin/$r[username]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah</a> $hapus</div></td></tr>";
       $no++;
 	  $counter++;
     }
@@ -95,7 +94,7 @@ switch($act){
               <th>No</th>
               <th>Username</th>
               <th>Nama Lengkap</th>
-              <th width='21%'>Aksi</th>
+              <th scope='col' class='admin-action-cell'>Aksi</th>
             </tr>
           </thead>
 		  <tbody>
@@ -113,9 +112,7 @@ switch($act){
 			 <td align=center>$no</td>
 	         <td>$r[username]</td>
 	         <td>$r[nama_lengkap]</td>
-			 <td align=center>
-			 <a type='button' class='btn btn-success margin' href=admin/editadmin/$r[username]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah </a> $hapus
-             </td></tr>";
+			 <td class='admin-action-cell'><div class='admin-row-actions'><a class='btn btn-success admin-compact-button' href=admin/editadmin/$r[username]><i class='fa-solid fa-pen-to-square' aria-hidden='true'></i> Ubah</a> $hapus</div></td></tr>";
       $no++;
 	  $counter++;
     }
@@ -171,8 +168,8 @@ switch($act){
           <tr><td>Username</td>   <td>  <input autocomplete='off' placeholder='Masukkan username...' type=text class='form-control' name='username' size=30></td></tr>
 		  <tr><td>Password</td>   <td> <input autocomplete='off' placeholder='Masukkan password admin...' type=password class='form-control' name='password' size=30></td></tr>
 		  <tr><td></td><td>
-		  <input class='btn btn-success' type=submit name=submit value='Simpan' >
-		  <input class='btn btn-danger' type=button name=batal value='Batal' onclick=\"window.location.href='?module=admin';\">
+		  <input class='btn btn-success admin-compact-button' type=submit name=submit value='Simpan' >
+		  <input class='btn td-button td-button--secondary admin-compact-button' type=button name=batal value='Batal' onclick=\"window.location.href='?module=admin';\">
 		  </td></tr>
           </table></form>";
      break;
@@ -188,8 +185,8 @@ switch($act){
 	      <tr><td>Username</td> <td>  <input autocomplete='off' type=text class='form-control' name='username' value=\"$r[username]\" size=30></td></tr>
 	      <tr><td>Nama Lengkap</td> <td>  <input autocomplete='off' type=text class='form-control' name='nama_lengkap' value=\"$r[nama_lengkap]\" size=30></td></tr>
           <tr><td></td><td>
-		  <input class='btn btn-success' type=submit name=submit value='Simpan' >
-		  <input class='btn btn-danger' type=button name=batal value='Batal' onclick=\"window.location.href='?module=admin';\"></td></tr>
+		  <input class='btn btn-success admin-compact-button' type=submit name=submit value='Simpan' >
+		  <input class='btn td-button td-button--secondary admin-compact-button' type=button name=batal value='Batal' onclick=\"window.location.href='?module=admin';\"></td></tr>
           </table></form>";
     break;  
 }

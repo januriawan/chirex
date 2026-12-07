@@ -11,6 +11,43 @@
 .chirex-admin .sidebar-user .icon-button { width: 44px; }
 .chirex-admin .sidebar .nav-link { min-height: 44px; }
 .chirex-admin .topbar-actions .icon-button { width: 44px; }
+.chirex-admin .panel-access {
+    --bs-btn-color: var(--td-blue-hover);
+    --bs-btn-bg: var(--td-mist);
+    --bs-btn-border-color: #c7d4f8;
+    --bs-btn-hover-color: var(--td-blue-hover);
+    --bs-btn-hover-bg: #e1eaff;
+    --bs-btn-hover-border-color: var(--td-blue);
+    --bs-btn-active-color: var(--td-blue-hover);
+    --bs-btn-active-bg: #d6e2ff;
+    --bs-btn-active-border-color: var(--td-blue);
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    min-height: 44px;
+    padding: .3rem .65rem .3rem .35rem;
+    border-radius: .75rem;
+    font-size: .85rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+.chirex-admin .panel-access-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: .45rem;
+    background: var(--td-blue-hover);
+    color: var(--td-paper);
+}
+.chirex-admin .panel-access-arrow { font-size: .75rem; }
+.chirex-admin .panel-access:focus-visible {
+    outline: 2px solid var(--td-blue);
+    outline-offset: 3px;
+}
+@media (max-width: 479.98px) {
+    .chirex-admin .panel-access-arrow { display: none; }
+}
 .chirex-admin .signin-shell {
     display: grid;
     grid-template-rows: auto 1fr auto;
@@ -149,24 +186,63 @@
 }
 .chirex-admin .legacy-data .table thead { --bs-table-bg: var(--td-mist); }
 .chirex-admin .legacy-data .table :is(th, td) { padding: .7rem; vertical-align: middle; }
-.chirex-admin .legacy-data .table td:last-child:has(a.btn) {
-    min-width: 10rem;
+.chirex-admin .legacy-data .table .admin-action-cell {
+    width: 1%;
     white-space: nowrap;
 }
 .chirex-admin .legacy-data .table img { height: auto; }
-.chirex-admin .legacy-data .table .btn { min-height: 44px; padding: .55rem .65rem; }
-.chirex-admin .legacy-data .table td:last-child .btn-danger {
-    --bs-btn-color: #942630;
-    --bs-btn-bg: #fff4f5;
-    --bs-btn-border-color: #b75d66;
-    --bs-btn-hover-bg: #942630;
-    --bs-btn-hover-border-color: #942630;
-}
 .chirex-admin .legacy-data .btn-success {
     --bs-btn-bg: var(--td-blue);
     --bs-btn-border-color: var(--td-blue);
     --bs-btn-hover-bg: var(--td-blue-hover);
     --bs-btn-hover-border-color: var(--td-blue-hover);
+}
+.chirex-admin .admin-row-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+}
+.chirex-admin .admin-compact-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    min-height: 36px;
+    padding: .35rem .65rem;
+    border-radius: .5rem;
+    font-size: .82rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+.chirex-admin .admin-row-actions .btn-success {
+    --bs-btn-color: var(--td-blue-hover);
+    --bs-btn-bg: var(--td-mist);
+    --bs-btn-border-color: #bccbf4;
+    --bs-btn-hover-color: white;
+    --bs-btn-active-bg: var(--td-blue-hover);
+    --bs-btn-active-border-color: var(--td-blue-hover);
+}
+.chirex-admin .admin-row-actions .btn-danger {
+    --bs-btn-color: #942630;
+    --bs-btn-bg: #fff4f5;
+    --bs-btn-border-color: #dfb5bb;
+    --bs-btn-hover-bg: #942630;
+    --bs-btn-hover-border-color: #942630;
+    --bs-btn-active-bg: #942630;
+    --bs-btn-active-border-color: #942630;
+}
+.chirex-admin .admin-compact-button:focus-visible {
+    outline: 2px solid var(--td-blue);
+    outline-offset: 2px;
+}
+@media (pointer: coarse) {
+    .chirex-admin .admin-compact-button { min-height: 44px; }
+}
+@media (max-width: 575.98px) {
+    .chirex-admin .admin-search,
+    .chirex-admin .admin-search input { width: 100%; }
+    .chirex-admin .admin-search > div { flex: 1 1 10rem; min-width: 0; }
+    .chirex-admin .admin-row-actions { flex-direction: column; align-items: stretch; }
 }
 .chirex-admin .form-control { border-color: #7d899d; }
 .chirex-admin .legacy-data .paging { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
@@ -180,7 +256,53 @@
     border-radius: 10px;
 }
 .chirex-admin .legacy-data .paging .current { color: white; background: var(--td-blue); }
-.chirex-admin .password-panel { max-width: 34rem; padding: 1.4rem; }
+.chirex-admin .password-page {
+    --password-gutter: clamp(1rem, 4vw, 2rem);
+    max-width: 39rem;
+}
+.chirex-admin .password-account {
+    display: flex;
+    align-items: center;
+    gap: .85rem;
+    padding: 1rem var(--password-gutter);
+    border-bottom: 1px solid var(--td-line);
+    background: #f7f9fe;
+}
+.chirex-admin .password-account .stat-icon { width: 46px; height: 46px; }
+.chirex-admin .password-account div > span {
+    display: block;
+    color: var(--td-muted);
+    font-size: .8rem;
+}
+.chirex-admin .password-account strong { overflow-wrap: anywhere; font-size: 1rem; }
+.chirex-admin .password-fields {
+    display: grid;
+    gap: 1.15rem;
+    padding: clamp(1.2rem, 3vw, 1.75rem) var(--password-gutter);
+}
+.chirex-admin .password-fields .field,
+.chirex-admin .password-fields .invalid-feedback { margin-bottom: 0; }
+.chirex-admin .password-fields .field > label { font-size: .9rem; }
+.chirex-admin .password-fields .form-control.is-invalid {
+    border-color: var(--bs-form-invalid-border-color);
+    background-image: none;
+}
+.chirex-admin .password-status {
+    display: flex;
+    align-items: baseline;
+    gap: .55rem;
+    margin: 0;
+}
+.chirex-admin .password-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding: .9rem var(--password-gutter);
+    border-top: 1px solid var(--td-line);
+}
+.chirex-admin .password-actions .btn { min-height: 44px; }
+@media (max-width: 479.98px) {
+    .chirex-admin .password-actions .btn { width: 100%; }
+}
 
 @media (max-width: 991.98px) {
     .chirex-admin .app-frame { margin-left: 0; }

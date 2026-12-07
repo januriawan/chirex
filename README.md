@@ -1,16 +1,12 @@
-# Chirex.1.0
-> Sistem Pakar Diagnosa Penyakit Pada Ayam Menggunakan Metode Certainty Factor Berbasis Website Responsive.
->
+# Chirex
 
-## Donation
+Chirex adalah sistem pakar berbasis web untuk diagnosis penyakit ayam dengan metode **Certainty Factor**. Pengunjung memilih gejala dan tingkat kepastiannya untuk melihat kemungkinan penyakit, skor, dan saran penanganan. Pakar dapat memperbarui data gejala, penyakit, dan aturan yang dipakai dalam perhitungan.
 
-* Bagi yang ingin <b>berdonasi</b> untuk pengembangan sistem yang lain, boleh kirim ke saweria saya 
-   * Saweria.co : [Donasi Sekarang](https://saweria.co/januriawan)
-   * Siapapun, berapapun, saya ucapkan terimakasih sebanyak-banyaknya.
+**Teknologi** · Laravel 13 · PHP 8.3+ · MySQL atau MariaDB · Bootstrap 5.3.9
 
-## Tampilan Chirex
+## Tampilan aplikasi
 
-![Beranda Chirex dengan menu navigasi, tombol Mulai diagnosis, dan ringkasan basis pengetahuan](docs/screenshots/beranda.png)
+![Beranda Chirex dengan tombol Mulai diagnosis dan ikon pada statistik basis pengetahuan](docs/screenshots/beranda.png)
 
 <details>
 <summary>Diagnosis dan riwayat</summary>
@@ -21,7 +17,11 @@
 
 ### Riwayat
 
-![Daftar hasil konsultasi dengan nilai Certainty Factor dan diagram donat per penyakit](docs/screenshots/riwayat.png)
+![Riwayat konsultasi dengan skor Certainty Factor dan diagram donat per penyakit](docs/screenshots/riwayat.png)
+
+### Detail riwayat
+
+![Detail hasil diagnosis dengan indikator skor Certainty Factor 32% dan persentase berwarna untuk kemungkinan lain](docs/screenshots/detail-riwayat.png)
 
 </details>
 
@@ -34,7 +34,7 @@
 
 ### Info harga
 
-![Tab kategori unggas dan tabel harga rujukan telur ayam ras](docs/screenshots/harga.png)
+![Kategori produk unggas dan tabel harga rujukan](docs/screenshots/harga.png)
 
 </details>
 
@@ -43,21 +43,25 @@
 
 ### Login pakar
 
-![Formulir masuk pakar dengan kontrol untuk menampilkan kata sandi](docs/screenshots/login.png)
+![Formulir masuk pakar dengan tombol tampilkan kata sandi](docs/screenshots/login.png)
 
 ### Panel pakar
 
-![Panel pakar pada halaman pengelolaan data penyakit](docs/screenshots/panel-pakar.png)
+![Panel pakar dengan tombol Tambah berikon plus dan tombol aksi ringkas pada tabel penyakit](docs/screenshots/panel-pakar.png)
+
+### Ubah kata sandi
+
+![Formulir ubah kata sandi dengan ikon dan tombol tampilkan pada setiap kolom](docs/screenshots/ubah-kata-sandi.png)
 
 </details>
 
-## Menjalankan Chirex secara lokal
+## Instalasi lokal
 
-Chirex menggunakan **Laravel 13**, **PHP 8.3 atau lebih baru**, dan **MySQL atau MariaDB**. Siapkan Composer dan ekstensi PHP `pdo_mysql`. [Persyaratan Laravel](https://laravel.com/docs/13.x/deployment#server-requirements)
+Siapkan PHP 8.3 atau lebih baru, Composer, MySQL atau MariaDB, dan ekstensi PHP `pdo_mysql`.
 
-### Siapkan database
+### 1. Siapkan database dan lingkungan
 
-Untuk instalasi baru, buat database kosong dan impor [spkayam(new).sql](spkayam%28new%29.sql) melalui phpMyAdmin atau klien MySQL. Berkas ini berisi skema dan data contoh. Jika sudah memiliki database Chirex, langsung gunakan database tersebut.
+Untuk instalasi baru, buat database kosong dan impor skema serta data contoh lewat phpMyAdmin atau klien MySQL. Jika sudah memiliki database Chirex yang kompatibel, gunakan database tersebut. [Berkas SQL](spkayam%28new%29.sql)
 
 Dari folder proyek, buat `.env` jika belum ada.
 
@@ -65,11 +69,13 @@ Dari folder proyek, buat `.env` jika belum ada.
 cp -n .env.example .env
 ```
 
-Isi `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` sesuai database Anda. Contoh di `.env.example` memakai MySQL MAMP di `127.0.0.1:8889`. Untuk MariaDB yang memakai soket Unix, isi `DB_SOCKET` dengan jalur soketnya, misalnya `/tmp/mysql.sock`. Konfigurasi lokal yang diuji memakai database `chirex` di MariaDB melalui soket tersebut.
+Atur `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, dan `DB_PASSWORD` sesuai koneksi database. Contoh bawaan memakai MySQL MAMP di `127.0.0.1:8889` dengan nama database `spkayam`. Untuk koneksi lewat soket Unix, isi `DB_SOCKET`, misalnya `/tmp/mysql.sock`.
 
-### Laravel Herd
+### 2. Jalankan dengan Laravel Herd atau MAMP
 
-Setelah folder proyek terdaftar di Herd sebagai `chirex.test`, jalankan perintah berikut dari dalam folder proyek.
+#### Laravel Herd
+
+Jalankan `herd link chirex` dari folder proyek jika situs belum terdaftar di Herd. Pilih PHP 8.4 untuk situs ini dan pasang dependensi.
 
 ```sh
 herd isolate 8.4 --site=chirex
@@ -77,128 +83,54 @@ herd php -v
 herd composer install
 ```
 
-Atur `APP_URL=http://chirex.test` di `.env`. Jika `APP_KEY` masih kosong, jalankan `herd php artisan key:generate`. Setelah mengubah `.env`, jalankan `herd php artisan config:clear` lalu buka [chirex.test](http://chirex.test).
+Isi `APP_URL=http://chirex.test` di `.env`. Jika `APP_KEY` masih kosong, jalankan `herd php artisan key:generate`. Jalankan `herd php artisan config:clear` setelah menyimpan konfigurasi, lalu buka situs. [chirex.test](http://chirex.test)
 
-Jika Composer melaporkan versi PHP di bawah 8.3, periksa versi domain Chirex dengan `herd php -v` dan jalankan ulang `herd isolate 8.4 --site=chirex`. [Panduan Herd](https://herd.laravel.com/docs/macos/technology/php-versions#per-site-php-versions)
+#### MAMP
 
-### PHP MAMP dan server Artisan
-
-Ganti contoh jalur berikut dengan PHP 8.3 atau lebih baru yang terpasang di MAMP, lalu pasang dependensi.
+Sesuaikan jalur PHP berikut dengan versi PHP 8.3 atau lebih baru yang terpasang di MAMP.
 
 ```sh
-chirex_php=/Applications/MAMP/bin/php/php8.3.x/bin/php
+chirex_php=/Applications/MAMP/bin/php/php8.3.9/bin/php
 "$chirex_php" "$(command -v composer)" install
 ```
 
-Atur `APP_URL=http://127.0.0.1:8000`. Jika `APP_KEY` masih kosong, jalankan `"$chirex_php" artisan key:generate`.
+Jika `APP_KEY` masih kosong, jalankan `"$chirex_php" artisan key:generate`. Untuk menjalankan aplikasi lewat Apache MAMP, pilih PHP 8.3 atau lebih baru, arahkan Document Root ke folder `public`, dan atur `APP_URL` sesuai alamat Apache. Jalankan `"$chirex_php" artisan config:clear` setelah mengubah `.env`.
+
+Jika ingin memakai server Artisan dengan PHP MAMP, isi `APP_URL=http://127.0.0.1:8000` dan jalankan perintah berikut. [Buka aplikasi lokal](http://127.0.0.1:8000)
 
 ```sh
 "$chirex_php" artisan config:clear
 "$chirex_php" artisan serve --host=127.0.0.1 --port=8000
 ```
 
-Buka [127.0.0.1:8000](http://127.0.0.1:8000). Jika memakai Apache MAMP, pilih PHP 8.3 atau lebih baru, arahkan Document Root ke folder `public`, dan isi `APP_URL` sesuai alamat Apache.
+Jika Composer melaporkan PHP 7.4, periksa versi PHP yang dipakai server web dan terminal. Keduanya harus memenuhi persyaratan PHP 8.3 atau lebih baru.
 
-### Halaman aplikasi
+## Halaman dan penggunaan
 
-| Halaman | Lokasi |
-| --- | --- |
-| Diagnosis penyakit | `/diagnosa` |
-| Riwayat konsultasi | `/riwayat` |
-| Login pakar | `/formlogin` |
+| Halaman | Alamat | Fungsi |
+| --- | --- | --- |
+| Beranda | `/` | Akses diagnosis dan riwayat. |
+| Diagnosis | `/diagnosa` | Pilih kondisi pada gejala yang diamati, lalu klik **Lihat hasil diagnosis**. |
+| Riwayat | `/riwayat` | Buka hasil konsultasi dan lihat ringkasannya dalam diagram donat. |
+| Keterangan penyakit | `/keterangan` | Baca keterangan penyakit dan saran penanganan. |
+| Info harga | `/harga` | Lihat harga rujukan produk unggas dari Ardhi Borneo Gemilang. |
+| Bantuan dan tentang | `/bantuan`, `/tentang` | Baca panduan penggunaan dan informasi proyek. |
+| Login dan panel pakar | `/formlogin`, `/admin` | Masuk untuk mengelola gejala, penyakit, dan aturan diagnosis. |
 
-Untuk data contoh, masuk dengan akun `admin` dan kata sandi `admin`. Jika menyambungkan database lama, gunakan akun yang sudah terdaftar.
+Untuk instalasi lokal dari data contoh, gunakan nama pengguna `admin` dan kata sandi `admin`, lalu ubah kata sandi melalui menu pakar. Untuk database lama, gunakan akun yang sudah terdaftar.
 
-Untuk mengaktifkan formulir kontak, isi `MAIL_CONTACT_ADDRESS`. `MAIL_MAILER=log` mencatat pesan secara lokal. Untuk pengiriman email, atur `MAIL_MAILER=smtp` dan isi konfigurasi SMTP.
+Formulir kontak di halaman Bantuan memakai alamat tujuan pada `MAIL_CONTACT_ADDRESS`. Untuk pengujian lokal, `MAIL_MAILER=log` mencatat pesan ke log aplikasi. Untuk pengiriman email, gunakan `MAIL_MAILER=smtp` dan isi pengaturan SMTP.
 
-## Formula yang digunakan:
-```
-Posted by totoharyanto on November 25th, 2011 / totoharyanto.staff.ipb.ac.id/2011/11/25/certainty-factor-cf/
+## Cara kerja Certainty Factor
 
-Certainty Factor (CF) merupakan salah satu teknik yang digunakan untuk mengatasi ketidakpastian dalam pengambilan keputusan. Certainty Factor (CF) dapat terjadi dengan berbagai kondisi. 
-Diantara kondisi yang terjadi adalah terdapat beberapa antensenden (dalam rule yang berbeda) dengan satu konsekuen yang sama. 
-Dalam kasus ini, kita harus mengagregasikan nilai CF keseluruhan dari setiap kondisi yang ada. Berikut formula yang digunakan:
+Setiap aturan menghubungkan satu gejala dengan satu penyakit. Pakar mengisi nilai MB (*measure of belief*) dan MD (*measure of disbelief*). Aplikasi menghitung skor aturan dengan mengalikan selisih keduanya dengan bobot kondisi yang dipilih pengguna.
 
-CFc (CF1,CF2) = CF1 + CF2 (1- CF1)                            ; jika CF1 dan CF2 keduanya posistif
-
-CFc (CF1,CF2) = CF1 + CF2 (1+ CF1)                            ; jika CF1 dan CF2 keduanya negative
-
-CFc (CF1,CF2) = {CF1 + CF2} / (1-min{| CF1|,| CF2|})          ; jika salah satu negatif
-
-Contoh :
-
-[R1] : IF fever THEN thypus {cf : -0.40}
-
-[R2] : IF amount of tromobsit low THEN thypus {cf : -0.50}
-
-[R3] : IF body is weak THEN thypus {cf : 0.75}
-
-[R4] :IF diarhea THEN thypus {cf : 0.60}
-
-Tentukan Nilai dari CF gabungannya:
-
-Jawab:
-1.R1 dan R2 ::  CFc (CF1,CF2) = CF1 + CF2 (1+ CF1)
-
-= -0,40 + (-0,50)(1+(-0,40))
-
-= -0,40 + (-0,50)(0,60)
-
-= -0,40 – 0,30
-
-= -0,70  ………………………..………………………………….(a)
-
-2. R3 dan R4 :: CFc (CF1,CF2) = CF1 + CF2 (1- CF1)
-
-= 0,75 + 0,6 (1-0,75)
-
-= 0,75 + 0,6. 0,25
-
-= 0,75 + 0,15
-
-= 0,9 …………………………………………………..(b)
-
-3.Gabungkan (a) dan (b) :: CFc (CF1,CF2) = {CF1 + CF2} / (1-min{| CF1|,| CF2|})
-
-= {-0,70+0,9}/(1-min{|-0,70|,|0,90|})
-
-= 0,20 / ( 1-{0,70})
-
-= 0,20 / 0,30
-
-= 0,67
-
-Kesimpulannya: Suatu penyakit thypus disebabkan oleh gejala-gejala 
-tersebut di atas memiliki nilai Certainty Factor ( CF) sebesar 0,67
+```text
+Skor aturan = (MB - MD) × bobot kondisi
 ```
 
-## Usage example
+Aplikasi menggabungkan skor aturan untuk setiap penyakit. Skor positif diurutkan dari yang tertinggi, lalu hasil beserta gejala yang dipilih disimpan ke riwayat. Implementasinya ada di [app/Diagnosis.php](app/Diagnosis.php).
 
-Semoga hasil karya ini dapat berguna serta bermanfaat bagi perkembangan Teknologi dan Informasi pada khususnya. Serta sebagai kajian bagi mahasiswa dalam pengambilan skripsi.
+## Kredit dan dokumentasi
 
-## Release History
-
-* 0.0.1
-    * Work in progress
-    
- * 0.0.2
-    * Updated to Php.7 by https://github.com/triannoviandi
-    
- * 0.0.3
-    * Bug Fix Update
-
-## License
-
-Copyright – [@januriawan](https://twitter.com/januriawan) – januriawan@duck.com
-
-Distributed under the XYZ license. See ``LICENSE`` for more information.
-
-[https://github.com/januriawan](https://github.com/januriawan/)
-
-## Disclaimer & Documentation
-
-* Dilarang keras di perjual-belikan, source ini saya publikasi untuk keperluan belajar saja.
-    * Untuk yang mau file dokumentasi / skripsi bisa request dengan menghubungi saya (gratis).
-    * <b>Update</b> (Karena banyak yang meminta via Email, Sosmed dll. Mohon maaf karena keterbatasan waktu saya tidak bisa membalas, satu persatu
-    untuk itu silakan <b>download</b> di [Link Ini](https://www.scribd.com/document/431280343/Dokumentasi-Sistem-Pakar-Ayam-Skripsi)
-
+Chirex dikembangkan oleh **Fajar Januriawan** untuk keperluan pembelajaran di Universitas Amikom Yogyakarta, dengan **Drh. Rizky Yuni Utami** sebagai pakar dan **Kusrini, Dr. M.Kom** sebagai pembimbing. Ketentuan proyek asli membatasi penggunaan untuk belajar dan melarang penjualan kembali kode sumber. [Profil pengembang](https://github.com/januriawan/) · [Dokumentasi skripsi](https://www.scribd.com/document/431280343/Dokumentasi-Sistem-Pakar-Ayam-Skripsi) · [Dukung pengembang](https://saweria.co/januriawan)

@@ -5,10 +5,13 @@
             <label class="form-label" for="admin-keyword">Cari <?= e(strtolower($pageTitle)) ?></label>
             <input class="form-control" id="admin-keyword" type="search" name="keyword" value="<?= e($keyword) ?>" placeholder="Ketik kata kunci" required>
         </div>
-        <button class="btn td-button td-button--secondary" type="submit">Cari</button>
+        <button class="btn td-button td-button--secondary admin-compact-button" type="submit">Cari</button>
         <?php if ($keyword !== ''): ?>
-            <a class="btn td-button td-button--secondary" href="<?= e($module) ?>">Hapus pencarian</a>
+            <a class="btn td-button td-button--secondary admin-compact-button" href="<?= e($module) ?>">Hapus pencarian</a>
         <?php endif; ?>
     </form>
-    <a class="btn td-button td-button--primary" href="<?= e($module.'/tambah'.$module) ?>">Tambah <?= e(strtolower($pageTitle)) ?></a>
+    <a class="btn td-button td-button--primary admin-compact-button" href="<?= e($module.'/tambah'.$module) ?>">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        Tambah <?= e(strtolower($pageTitle)) ?>
+    </a>
 </div>

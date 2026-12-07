@@ -68,17 +68,23 @@ class AdminController
     {
         $data = $request->validate([
             'current_password' => 'required|string',
-            'password' => 'required|string|confirmed',
+            'password' => 'required|string',
+            'password_confirmation' => 'required|string|same:password',
+        ], [
+            'current_password.required' => 'Masukkan kata sandi saat ini.',
+            'password.required' => 'Masukkan kata sandi baru.',
+            'password_confirmation.required' => 'Ulangi kata sandi baru.',
+            'password_confirmation.same' => 'Konfirmasi harus sama dengan kata sandi baru.',
         ]);
 
         $admin = DB::table('admin')->where('username', Auth::id());
         $previous = md5($data['current_password']);
         if (!hash_equals((string) $admin->value('password'), $previous)) {
-            return redirect('password')->withErrors(['current_password' => 'Password lama Anda salah.']);
+            return redirect('password')->withErrors(['current_password' => 'Kata sandi saat ini salah.']);
         }
         $admin->where('password', $previous)->update(['password' => md5($data['password'])]);
 
-        return redirect('password')->with('status', 'Password berhasil diubah.');
+        return redirect('password')->with('status', 'Kata sandi berhasil diubah.');
     }
 
     public function save(Request $request, string $section, string $script)

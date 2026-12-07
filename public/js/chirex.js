@@ -115,20 +115,20 @@ document.querySelectorAll('form[data-pending]').forEach((form) => {
     });
 });
 
-const passwordToggle = document.querySelector('[data-password-toggle]');
-if (passwordToggle) {
+document.querySelectorAll('[data-password-toggle]').forEach((passwordToggle) => {
     const password = document.getElementById(passwordToggle.getAttribute('aria-controls'));
     const icon = passwordToggle.querySelector('i');
+    const label = passwordToggle.dataset.passwordToggle || 'kata sandi';
     function setPasswordVisibility(visible) {
         password.type = visible ? 'text' : 'password';
-        passwordToggle.setAttribute('aria-label', visible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+        passwordToggle.setAttribute('aria-label', `${visible ? 'Sembunyikan' : 'Tampilkan'} ${label}`);
         icon.classList.toggle('fa-eye', !visible);
         icon.classList.toggle('fa-eye-slash', visible);
     }
     passwordToggle.hidden = false;
     passwordToggle.addEventListener('click', () => setPasswordVisibility(password.type === 'password'));
     window.addEventListener('pageshow', () => setPasswordVisibility(false));
-}
+});
 
 const contact = document.getElementById('contact-form');
 contact?.addEventListener('submit', async (event) => {
