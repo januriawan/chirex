@@ -1,4 +1,5 @@
 /.env
+.DS_Store
 /vendor/
 /bootstrap/cache/*.php
 /storage/framework/cache/data/*
