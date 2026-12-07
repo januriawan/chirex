@@ -26,17 +26,21 @@ class Diagnosis
             ->orderBy('kode_pengetahuan')
             ->get(['basis_pengetahuan.kode_penyakit', 'kode_gejala', 'mb', 'md']);
 
-        $scores = [];
+        $scoresBySign = [];
         foreach ($rules as $rule) {
             $score = ($rule->mb - $rule->md) * self::WEIGHTS[$symptoms[$rule->kode_gejala]];
-            $current = $scores[$rule->kode_penyakit] ?? 0;
-            if ($current * $score < 0) {
-                $denominator = 1 - min(abs($current), abs($score));
-                $combined = $denominator > 0 ? ($current + $score) / $denominator : 0;
-            } else {
-                $combined = $current + $score * (1 - abs($current));
-            }
-            $scores[$rule->kode_penyakit] = $combined;
+            $sign = $score < 0 ? 'negative' : 'positive';
+            $current = $scoresBySign[$rule->kode_penyakit][$sign] ?? 0.0;
+            $remaining = $score < 0 ? 1 + $current : 1 - $current;
+            $scoresBySign[$rule->kode_penyakit][$sign] = $current + $score * $remaining;
+        }
+
+        $scores = [];
+        foreach ($scoresBySign as $disease => $group) {
+            $positive = $group['positive'] ?? 0.0;
+            $negative = $group['negative'] ?? 0.0;
+            $denominator = 1 - min(abs($positive), abs($negative));
+            $scores[$disease] = $denominator > 0 ? ($positive + $negative) / $denominator : 0.0;
         }
 
         $scores = array_filter($scores, static fn (float $score) => $score > 0);

@@ -129,7 +129,23 @@ Setiap aturan menghubungkan satu gejala dengan satu penyakit. Pakar mengisi nila
 Skor aturan = (MB - MD) × bobot kondisi
 ```
 
-Aplikasi menggabungkan skor aturan untuk setiap penyakit. Skor positif diurutkan dari yang tertinggi, lalu hasil beserta gejala yang dipilih disimpan ke riwayat. Implementasinya ada di [app/Diagnosis.php](app/Diagnosis.php).
+Aplikasi menggabungkan skor positif dan negatif dalam kelompok masing-masing untuk setiap penyakit. Kedua hasil kelompok kemudian digabungkan menjadi skor akhir. Jika dukungan dan penolakan sama-sama mutlak (`+1` dan `−1`), penyebut menjadi nol dan Chirex memberi skor akhir `0`. Skor akhir positif diurutkan dari yang tertinggi dan disimpan ke riwayat bersama gejala yang dipilih. [Implementasi diagnosis](app/Diagnosis.php)
+
+### Rumus penggabungan CF menurut Toto Haryanto
+
+Jika dua aturan mendukung kesimpulan yang sama, gabungkan nilai `CF1` dan `CF2` sesuai tanda keduanya. Rujukan dari README awal adalah tulisan Toto Haryanto, 25 November 2011. [Artikel asli di IPB](https://totoharyanto.staff.ipb.ac.id/2011/11/25/certainty-factor-cf/) · [Salinan artikel](https://id.scribd.com/document/354059636/Toto-Haryanto-certainty-Factor-Cf)
+
+| Kondisi | Rumus CF gabungan |
+| --- | --- |
+| Kedua nilai positif | `CF1 + CF2 × (1 − CF1)` |
+| Kedua nilai negatif | `CF1 + CF2 × (1 + CF1)` |
+| Tanda kedua nilai berbeda | `(CF1 + CF2) / (1 − min(abs(CF1), abs(CF2)))` |
+
+**Contoh perhitungan.** Empat aturan pada contoh Pak Toto memiliki skor `−0,40`, `−0,50`, `0,75`, dan `0,60`.
+
+1. Gabungkan dua skor negatif. `−0,40 + (−0,50) × (1 + (−0,40)) = −0,70`.
+2. Gabungkan dua skor positif. `0,75 + 0,60 × (1 − 0,75) = 0,90`.
+3. Gabungkan kedua hasil. `(−0,70 + 0,90) / (1 − min(0,70, 0,90)) = 0,20 / 0,30 ≈ 0,67`.
 
 ## Kredit dan dokumentasi
 
